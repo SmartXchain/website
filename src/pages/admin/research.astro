@@ -8,9 +8,16 @@ import type { ResearchItem, SourceResult, StockQuote } from '../../lib/research/
 
 export const prerender = false;
 
-// Pull secrets from Cloudflare Workers runtime env. In `astro dev`, set them in
-// a `.dev.vars` file at the repo root (gitignored); in production, configure
-// them as Worker secrets via `wrangler secret put` or the Cloudflare dashboard.
+// Local-only: this dashboard has no auth, so production always returns 404,
+// before any upstream feed is fetched. It renders only under `astro dev`.
+if (!import.meta.env.DEV) {
+  return new Response('Not found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+  });
+}
+
+// API keys come from a `.dev.vars` file at the repo root (gitignored).
 const env = (Astro.locals as any)?.runtime?.env ?? {};
 
 const [arxivResult, stockResult, ...rssResults] = await Promise.all([

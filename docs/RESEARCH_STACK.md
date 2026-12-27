@@ -1,6 +1,6 @@
 # Research stack — `/admin/research`
 
-A private, server-rendered reading dashboard for editorial input. Aggregates:
+A private, local-only reading dashboard for editorial input. Aggregates:
 
 - **AI papers** — arXiv (`cs.AI`, `cs.LG`, `cs.CL`)
 - **AI company news (RSS)** — Google DeepMind, Hugging Face directly; Anthropic, Meta AI, OpenAI via Google News (none publish an RSS feed)
@@ -31,33 +31,13 @@ Nothing on this page is published. To publish commentary, write a normal post in
 
 4. Visit http://localhost:4321/admin/research.
 
-The page is `output: 'hybrid'` + `prerender = false`, so it server-renders on every request (live data, no caching beyond what the upstream APIs send).
+The page is `output: 'hybrid'` + `prerender = false`, so it server-renders on every request in dev (live data, no caching beyond what the upstream APIs send).
 
-## Production secrets (Cloudflare Workers)
+## Local-only by design
 
-Set the same env vars as Worker secrets so they're available at runtime:
+`/admin/research` renders only under `npm run dev`. In production it returns 404 before fetching any feed, so it needs no login, no Cloudflare Access and no Worker secrets.
 
-```sh
-npx wrangler secret put FINNHUB_KEY
-npx wrangler secret put ALPHA_VANTAGE_KEY
-```
-
-Or via the Cloudflare dashboard → Workers & Pages → your project → Settings → Variables → "Encrypted".
-
-## Locking down `/admin/*` with Cloudflare Access
-
-The page is already excluded from `robots.txt` and `sitemap.xml`, and emits `<meta name="robots" content="noindex,nofollow">`. That hides it from search, but it's still public if someone guesses the URL. Add real auth with Cloudflare Access (free for up to 50 users):
-
-1. Cloudflare dashboard → **Zero Trust** → **Access** → **Applications** → **Add an application** → **Self-hosted**.
-2. **Application name**: `SmartXChain Admin`
-3. **Session duration**: pick something sane (e.g., 24 hours).
-4. **Application domain**: `smartxchain.com` with path `/admin/*`.
-5. **Identity providers**: enable Google (or whichever you use) under Zero Trust → Settings → Authentication.
-6. Add a policy:
-   - **Policy name**: `Owner only`
-   - **Action**: Allow
-   - **Include**: Emails → `hectorg@smartxchain.com`
-7. Save. Visiting `/admin/research` now requires Google login as `hectorg@smartxchain.com`.
+To put it back online, add authentication for `/admin/*` first (for example Cloudflare Access), then remove the `import.meta.env.DEV` guard in `src/pages/admin/research.astro`.
 
 ## Tuning sources
 
@@ -70,4 +50,4 @@ The page is already excluded from `robots.txt` and `sitemap.xml`, and emits `<me
 1. Read on `/admin/research`.
 2. Decide what's worth commenting on.
 3. Create `src/content/posts/<slug>.mdx` with `published: true` and your take.
-4. Build & deploy — the post appears on the public site; the research page stays private.
+4. Build & deploy — the post appears on the public site; the research page stays local.
