@@ -44,12 +44,12 @@ for path in glob.glob('src/content/posts/*.mdx'):
 - Cloudflare auto-deploys on every merge to `main` via `npx wrangler deploy`.
 - Build requires `wrangler.jsonc` (Worker name: `website`, main: `dist/_worker.js/index.js`) and `public/.assetsignore` containing `_worker.js`.
 - Hybrid SSR: `/admin/*` routes through the Worker; all other routes are static assets.
-- Worker secrets needed for research stack: `FINNHUB_KEY`, `ALPHA_VANTAGE_KEY` (set via `npx wrangler secret put`).
+- Research stack keys (`FINNHUB_KEY`, `ALPHA_VANTAGE_KEY`) live in local `.dev.vars` only; no Worker secrets needed.
 
 ## Research stack (`/admin/research`)
-- Private SSR dashboard — never auto-publishes to the public site.
+- Local-only dashboard (`npm run dev`); returns 404 in production. Never auto-publishes to the public site.
 - Aggregates arXiv (cs.AI/cs.LG/cs.CL), AI company RSS feeds, Finnhub + Alpha Vantage stocks.
-- Requires Cloudflare Access on `/admin/*` (setup in `docs/RESEARCH_STACK.md`).
+- Do not remove the `import.meta.env.DEV` guard without adding auth on `/admin/*` first (see `docs/RESEARCH_STACK.md`).
 - Page is `noindex`, excluded from sitemap, disallowed in robots.txt.
 
 ## Theme
@@ -66,4 +66,4 @@ for path in glob.glob('src/content/posts/*.mdx'):
 - `src/styles/global.css` — global styles including `.hero-slide` rotation CSS
 - `wrangler.jsonc` — Cloudflare Worker deploy config
 - `public/.assetsignore` — excludes `_worker.js` from asset upload
-- `docs/RESEARCH_STACK.md` — research stack setup + Cloudflare Access instructions
+- `docs/RESEARCH_STACK.md` — research stack setup (local-only)
