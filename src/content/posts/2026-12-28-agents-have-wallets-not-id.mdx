@@ -1,0 +1,54 @@
+---
+title: "AI agents got wallets this year. They still don't have an ID everyone accepts."
+date: 2026-12-28T00:30:00Z
+author: hector-garza
+category: ai-lab
+tags: ["agents", "payments", "identity", "openai"]
+excerpt: "ChatGPT can now hold your card and buy things once you approve. Proving which agent is at the checkout, what it was allowed to do, and who pays when it gets it wrong is still split across competing systems. That is the real bottleneck for agent commerce."
+featured: false
+draft: false
+sourceUrl: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+---
+
+On November 13, OpenAI [introduced ChatGPT Wallet](https://help.openai.com/en/articles/6825453-chatgpt-release-notes). You save a card once, and ChatGPT's assistant can use it to buy things for you. By December 2 it had opened to eligible Plus and Pro subscribers in the United States.
+
+Look at how it works, though. Before each purchase you see the merchant, the items, the total and the card, and you approve with your face or fingerprint. The agent shops. You still make the call.
+
+That is a sensible design. It is also a sign of what is missing.
+
+## Three questions at the checkout
+
+When software shows up to buy something, a merchant needs three answers. Which agent is this? What did its owner allow it to do? Who is responsible if it gets it wrong?
+
+A human approving every purchase covers for all three. Take the human away and each one needs its own answer.
+
+## Which agent is this?
+
+Visa's answer is the [Trusted Agent Protocol](https://developer.visa.com/capabilities/trusted-agent-protocol). An approved agent signs each request with a private key, and the merchant checks the signature against public keys that Visa hosts. It works like a badge check, with Visa issuing the badges.
+
+The open web is working on its own version. The Internet Engineering Task Force has a [working group](https://datatracker.ietf.org/wg/webbotauth/about/) on authenticating automated traffic. Its schedule called for sending the core specification up for approval by April 30. As of late October, the document was still an early working-group draft.
+
+## What was it allowed to do?
+
+A badge says who you are, not what you may spend. Google's [Agent Payments Protocol](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol), announced in September 2025, goes after that second question. It uses signed "mandates." One type records your rules in advance, such as a price limit. Another records your approval of an exact cart.
+
+I think this is the more important half. A signed record of what the owner asked for is what lets an agent act alone, because it gives everyone something to check afterward.
+
+## Who pays when it goes wrong?
+
+Here the answers thin out. Google's announcement names accountability as a problem to solve and says mandates provide a foundation for it. It does not say who pays. OpenAI's guidance sends you to the merchant for refunds and to your card issuer for disputes, and to OpenAI if a purchase differs from what you approved.
+
+American Express has gone further. It has [reportedly committed](https://www.spreedly.com/guides/agentic-payments-landscape-protocols-network-program-psp) to protect eligible cardmembers from charges caused by a registered agent's error, though that same guide found no effective date.
+
+Approving every purchase keeps this manageable for now. It gets much harder when the agent followed your rules and still bought the wrong thing.
+
+## What to watch
+
+I would ignore the launch announcements and watch for two things.
+
+1. **Real volume.** One [industry roundup](https://sellingtoaiagent.com/blog/agentic-commerce-state-of-the-market) this month found that no major company has published how many purchases agents actually complete. When someone does, we will know whether this is a market or a demo.
+2. **A liability rule with a start date.** A promise to cover an agent's mistakes, in force and in writing, gives merchants a reason to accept agents and shoppers a reason to stop approving each purchase.
+
+Wallets were the easy part. The company that settles identity and blame will have a stronger position than the one with the best shopping assistant.
+
+*Disclosure: this article was drafted with help from Claude, which is made by Anthropic, a competitor of OpenAI and Google.*

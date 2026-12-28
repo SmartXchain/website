@@ -1,33 +1,46 @@
 ---
-title: "Anthropic's $65B raise prices in an inference bet, not a training bet"
+title: "I called Anthropic's $65B raise an inference bet. Its IPO filing makes that hard to defend."
 date: 2026-05-31T09:00:00Z
+updatedAt: 2026-12-28T00:30:00Z
 author: hector-garza
 category: markets
-tags: ["anthropic", "fundraising", "valuation", "frontier-models", "capex"]
-excerpt: "Anthropic's $65B Series H at a $965B post-money valuation makes the company more valuable than Meta. The math only works if frontier-model inference becomes utility-grade — a different bet than the training-scale story most observers are still telling."
+tags: ["anthropic", "fundraising", "inference-economics", "valuation"]
+excerpt: "In May I argued Anthropic's $65B Series H had to be about running models, not training them. Its IPO filing shows at most $2.4B of $8.9B in first-half compute could have been the cost of serving customers. Here is what I got wrong, and what still holds."
 featured: false
-draft: true
+draft: false
 sourceUrl: "https://www.anthropic.com/news/series-h"
 ---
 
-Anthropic closed a $65 billion Series H this week at a $965 billion post-money valuation. Take a second with those numbers. $965B is roughly Meta. It is more than the combined market cap of Goldman Sachs and Morgan Stanley. It is being assigned to a company that, two years ago, had a single product line and one model family.
+*Correction, December 2026: the May version of this article said the raise made Anthropic more valuable than Meta. It did not. Meta was worth [roughly $1.5 trillion](https://polymarket.com/event/anthropic-vs-meta-higher-valuation-on-june-30) at the time. I have rewritten the piece because the company's IPO filing also undercuts its main argument.*
 
-Two readings are circulating. The bull case says Anthropic is now the second-most-valuable AI company on earth, and the price reflects an obvious lead in coding agents and enterprise. The bear case calls it a private-market mark that public markets would never confirm. Both readings miss the more interesting point: $965B is not a valuation of what Anthropic does today. It is a valuation of inference demand five years from now.
+On May 28, Anthropic [announced](https://www.anthropic.com/news/series-h) a $65 billion Series H at a $965 billion post-money valuation. I argued that a raise that size could not be about training. Training runs cost single-digit billions, so most of the money had to be going to inference: the computing power needed to answer customers.
 
-## The capex math doesn't square with training
+Then the company filed to go public, and we got real numbers.
 
-A $65B raise is not a training-run check. The largest publicly known training runs cost in the low single-digit billions, including the data and people stack around them. Even if Anthropic plans four more frontier generations, training does not absorb $65B without trying.
+## What the filing shows
 
-The number makes sense only if most of it is earmarked for inference compute: GPUs, custom silicon, data centers, the power contracts that go with them. Read this way, the raise is a Stargate-style infrastructure bet, with Anthropic doing privately what OpenAI did publicly with Microsoft. The implication: Anthropic believes inference demand is going to expand faster than the hyperscalers can serve it, and is buying the substrate to capture margin from agent and coding workloads it already sees.
+In the first half of 2026, Anthropic's compute and infrastructure expense was [$8.9 billion](https://www.9fin.com/insights/anthropic-s-1-revenue-gains-looming-infrastructure-bill). Its entire cost of revenue, the line that covers serving paying customers, was [$2.38 billion](https://focusalpha.ai/blog/anthropic-ipo-s1-financial-model-2028-revenue).
 
-## $965B implies utility-grade demand
+Put those side by side. Even if every dollar of cost of revenue were compute, that would explain only about 27 percent of the compute bill. The rest was booked somewhere else.
 
-To justify a $965B valuation at frontier-model gross margins — call it 60% in the best case — you need roughly $50–80B of annual revenue inside five years to make the math work for late-stage growth investors. That is not "every Fortune 500 has a Claude subscription" revenue. That is "agents are running continuously and Claude is the default reasoning layer for a non-trivial slice of compute" revenue.
+Research and development, the line where model training sits, came to $9.74 billion over the same six months. That figure includes more than compute, and the coverage I read does not break the compute bill down by purpose. So I can't tell you exactly how much went to training. I can tell you the numbers do not look like a company spending most of its compute on customers.
 
-That demand only exists if AI inference becomes utility-grade — always on, always billed, the way electricity or cloud compute is. The capex bet and the revenue bet are the same bet.
+## Where my math went wrong
 
-## What it tells you about the market structure
+I wrote that training could not absorb $65 billion "without trying." At the first-half pace, research and development alone would absorb it in a little over three years. I was pricing individual training runs and ignoring everything around them.
 
-There are now three credible candidates for the trillion-dollar AI tier: OpenAI, Anthropic, and whoever wins the Google-vs-DeepMind internal politics. xAI is the outlier — public valuation, weaker enterprise traction, but the same capex appetite. Below them, every model lab that has not raised at this scale is now structurally outside the frontier game. The window to be a frontier-model competitor without a $50B+ war chest is closing.
+I also said the valuation needed $50 to $80 billion of annual revenue within five years. Anthropic's own announcement said its run-rate revenue had already passed $47 billion that month. The low end of my five-year target was nearly met the day the round was announced.
 
-The Series H is not just a financing event. It's the market saying the next phase of AI is an infrastructure race, and Anthropic just bought a ticket.
+## What still holds
+
+The broader point survives: this is an infrastructure race. Fortune puts Anthropic's future compute and infrastructure commitments at [$542 billion to $567 billion](https://fortune.com/2026/10/26/anthropics-s1-ipo-reveals-the-inner-workings-of-its-fast-evolving-compute-strategy/). The credit analysts at 9fin count as much as $807 billion, with at least $430 billion that cannot be cancelled. The totals differ because they appear to count different things. Either one dwarfs the raise.
+
+The business is also closer to paying its way than the headlines suggest. The filing's [$80.7 billion net loss](https://fortune.com/2026/10/26/anthropics-s-1/) for the half was mostly a $72.4 billion accounting charge on convertible notes. The operating loss was $693 million.
+
+## The Meta comparison, seven months later
+
+Anthropic went public in November at $83 a share. By the Christmas Eve close it was worth [about $2.15 trillion, against $1.88 trillion for Meta](https://247wallst.com/investing/2026/12/25/anthropic-is-now-worth-more-than-meta-with-15-of-its-revenue/), on roughly 15 percent of Meta's revenue.
+
+So the claim I got wrong in May is true in December. That does not make the May version right. It does mean the market is now making the bet I described: that demand will grow into commitments this large. The number to watch is how quickly revenue grows against the compute bill.
+
+*Disclosure: this article was drafted with help from Claude, which is made by Anthropic. Nothing here is investment advice.*
