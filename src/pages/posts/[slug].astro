@@ -6,7 +6,6 @@ import { formatStamp, readTime, sortByDateDesc } from '../../lib/posts';
 import Callout from '../../components/mdx/Callout.astro';
 import Quote from '../../components/mdx/Quote.astro';
 import Figure from '../../components/mdx/Figure.astro';
-import Ticker from '../../components/Ticker.astro';
 import PostCard from '../../components/PostCard.astro';
 import SubscribeBox from '../../components/SubscribeBox.astro';
 
@@ -45,7 +44,7 @@ const related = allPosts
   .slice(0, 3);
 
 const { Content } = await post.render();
-const components = { Callout, Quote, Figure, Ticker };
+const components = { Callout, Quote, Figure };
 
 const canonical = new URL(`/posts/${post.slug}`, Astro.site).href;
 const articleJsonLd = {
