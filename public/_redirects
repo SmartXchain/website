@@ -10,3 +10,6 @@
 /deep-tech/* /deep-research/:splat 301
 /research /deep-research 301
 /research/* /deep-research/:splat 301
+/posts/2026-05-31-fusion-convergence-threshold /posts/2026-12-28-fusion-progress-2026 301
+/posts/2026-05-31-quantum-year-of-quantum /posts/2026-12-28-quantum-computers-2026 301
+/posts/2026-05-31-deepmind-world-model-pivot /posts/2026-12-28-google-genie-simulated-worlds 301
