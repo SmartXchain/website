@@ -4,6 +4,14 @@ import { sections } from '../lib/sections';
 
 const now = new Date();
 const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
+
+const menuLinks = [
+  ...sections.map((s) => ({ href: `/${s.slug}`, label: s.name })),
+  { href: '/archive', label: 'Archive' },
+  { href: '/search', label: 'Search' },
+  { href: '/newsletter', label: 'Newsletter' },
+  { href: '/about', label: 'About' },
+];
 ---
 
 <header
@@ -11,7 +19,7 @@ const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
   class="sticky top-0 z-50 border-b border-frontier-nav bg-frontier-nav"
 >
   <div
-    class="container-wide flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-nav-dim"
+    class="container-wide relative flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-nav-dim"
   >
     <a
       href="/"
@@ -34,6 +42,49 @@ const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
       <a href="/search" class="transition-colors hover:text-frontier-bg">Search</a>
     </nav>
     <div class="hidden text-frontier-nav-dim md:block">{dateStr}</div>
+    <details class="group md:hidden" data-mobile-menu>
+      <summary
+        class="-my-3 flex min-h-11 cursor-pointer list-none items-center px-2 text-frontier-bg [&::-webkit-details-marker]:hidden"
+      >
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav
+        class="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-frontier-signal bg-frontier-nav px-[6vw] pb-4 shadow-lg"
+        aria-label="Mobile"
+      >
+        {
+          menuLinks.map(({ href, label }) => (
+            <a
+              href={href}
+              class="flex min-h-11 items-center border-b border-frontier-signal text-frontier-nav-dim last:border-b-0 hover:text-frontier-bg"
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
   </div>
   <Ticker />
 </header>
+
+<script>
+  // The header persists across view transitions, so the open menu has to be
+  // closed explicitly. It still opens and closes without JavaScript.
+  const menu = () => document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  const close = () => menu()?.removeAttribute('open');
+
+  document.addEventListener('astro:after-swap', close);
+  document.addEventListener('click', (e) => {
+    const el = menu();
+    if (!el?.open || !(e.target instanceof Element)) return;
+    if (!el.contains(e.target) || e.target.closest('a')) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    const el = menu();
+    if (e.key !== 'Escape' || !el?.open) return;
+    close();
+    el.querySelector('summary')?.focus();
+  });
+</script>
