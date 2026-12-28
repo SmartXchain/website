@@ -71,7 +71,6 @@ featured: false
 - **MDX** — markdown with embedded components
 - **Tailwind CSS** — utility-first styling
 - **Pagefind** — static, in-browser full-text search (added in Phase 6)
-- **Buttondown** — newsletter (added in Phase 8)
 - **Cloudflare Pages** — hosting + edge CDN
 - **Cloudflare Web Analytics** — privacy-friendly analytics
 

@@ -62,7 +62,7 @@ for path in glob.glob('src/content/posts/*.mdx'):
 ## Key files
 - `tailwind.config.mjs` — all design tokens
 - `src/lib/sections.ts` — 4 section definitions (`ai`, `politics`, `markets`, `deep-research`) + accentHex
-- `src/lib/site.ts` — site name, tagline, Buttondown username
+- `src/lib/site.ts` — site name, tagline, description
 - `src/content/config.ts` — post schema (includes `sourceUrl`, `draft`, `excerpt` max 280)
 - `src/components/RotatingHero.astro` — homepage rotating hero (one slide per category)
 - `src/styles/global.css` — global styles including `.hero-slide` rotation CSS
