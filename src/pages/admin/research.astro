@@ -49,15 +49,15 @@ function fmtChange(q: StockQuote): { text: string; up: boolean } {
 
 <Base title="Research — SmartXChain (private)" noIndex>
   <div class="mx-auto max-w-screen-xl px-4 py-10">
-    <header class="mb-10 border-b border-frontier-rule pb-6">
+    <header class="mb-10 border-b border-frontier-border pb-6">
       <p class="font-mono text-xs uppercase tracking-ui text-frontier-signal">Private — not indexed</p>
-      <h1 class="mt-2 font-display text-4xl text-frontier-ink">Research Stack</h1>
-      <p class="mt-2 max-w-2xl text-sm text-frontier-muted">
+      <h1 class="mt-2 font-display text-4xl text-frontier-text">Research Stack</h1>
+      <p class="mt-2 max-w-2xl text-sm text-frontier-text-muted">
         Primary sources for editorial commentary. Nothing here is published until you write a post in
         <code class="font-mono text-xs">src/content/posts/</code> with <code class="font-mono text-xs">published: true</code>.
       </p>
       {failedSources.length > 0 && (
-        <p class="mt-4 rounded border border-red-500/40 bg-red-500/5 p-3 font-mono text-xs text-red-300">
+        <p class="mt-4 rounded border border-frontier-danger/40 bg-frontier-danger/5 p-3 font-mono text-xs text-frontier-danger">
           {failedSources.length} source(s) failed: {failedSources.map((s) => `${s.source} (${s.error})`).join(' · ')}
         </p>
       )}
@@ -67,7 +67,7 @@ function fmtChange(q: StockQuote): { text: string; up: boolean } {
     <section class="mb-12">
       <h2 class="mb-4 font-mono text-xs uppercase tracking-ui text-frontier-signal">Markets · Watchlist</h2>
       {!stockResult.ok && stockResult.items.length === 0 ? (
-        <p class="font-mono text-xs text-frontier-muted">
+        <p class="font-mono text-xs text-frontier-text-muted">
           Set <code>FINNHUB_KEY</code> and/or <code>ALPHA_VANTAGE_KEY</code> in <code>.dev.vars</code> (local) or Worker secrets (prod).
         </p>
       ) : (
@@ -75,13 +75,13 @@ function fmtChange(q: StockQuote): { text: string; up: boolean } {
           {stockResult.items.map((q) => {
             const c = fmtChange(q);
             return (
-              <div class="border border-frontier-rule p-3">
+              <div class="border border-frontier-border p-3">
                 <div class="flex items-baseline justify-between">
-                  <span class="font-mono text-sm font-semibold text-frontier-ink">{q.symbol}</span>
-                  <span class={`font-mono text-xs ${c.up ? 'text-green-400' : 'text-red-400'}`}>{c.text}</span>
+                  <span class="font-mono text-sm font-semibold text-frontier-text">{q.symbol}</span>
+                  <span class={`font-mono text-xs ${c.up ? 'text-frontier-signal' : 'text-frontier-danger'}`}>{c.text}</span>
                 </div>
-                <div class="mt-1 font-mono text-lg text-frontier-ink">${q.price.toFixed(2)}</div>
-                <div class="mt-1 font-mono text-[10px] uppercase text-frontier-muted">{q.source}</div>
+                <div class="mt-1 font-mono text-lg text-frontier-text">${q.price.toFixed(2)}</div>
+                <div class="mt-1 font-mono text-[10px] uppercase text-frontier-text-muted">{q.source}</div>
               </div>
             );
           })}
@@ -96,19 +96,19 @@ function fmtChange(q: StockQuote): { text: string; up: boolean } {
         {arxivResult.ok ? (
           <ul class="space-y-5">
             {arxivResult.items.map((p) => (
-              <li class="border-l-2 border-frontier-rule pl-4">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" class="block font-display text-lg leading-snug text-frontier-ink hover:text-frontier-signal">
+              <li class="border-l-2 border-frontier-border pl-4">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" class="block font-display text-lg leading-snug text-frontier-text hover:text-frontier-accent">
                   {p.title}
                 </a>
-                <p class="mt-1 font-mono text-[11px] uppercase tracking-wide text-frontier-muted">
+                <p class="mt-1 font-mono text-[11px] uppercase tracking-wide text-frontier-text-muted">
                   {fmtDate(p.publishedAt)}{p.authors?.length ? ` · ${p.authors.slice(0, 3).join(', ')}${p.authors.length > 3 ? ' et al.' : ''}` : ''}
                 </p>
-                {p.summary && <p class="mt-2 text-sm leading-relaxed text-frontier-muted">{p.summary}</p>}
+                {p.summary && <p class="mt-2 text-sm leading-relaxed text-frontier-text-muted">{p.summary}</p>}
               </li>
             ))}
           </ul>
         ) : (
-          <p class="font-mono text-xs text-red-400">arXiv failed: {arxivResult.error}</p>
+          <p class="font-mono text-xs text-frontier-danger">arXiv failed: {arxivResult.error}</p>
         )}
       </section>
 
@@ -117,22 +117,22 @@ function fmtChange(q: StockQuote): { text: string; up: boolean } {
         <h2 class="mb-4 font-mono text-xs uppercase tracking-ui text-frontier-signal">AI Co. News</h2>
         <ul class="space-y-5">
           {newsItems.slice(0, 30).map((n) => (
-            <li class="border-l-2 border-frontier-rule pl-4">
-              <a href={n.url} target="_blank" rel="noopener noreferrer" class="block font-display text-base leading-snug text-frontier-ink hover:text-frontier-signal">
+            <li class="border-l-2 border-frontier-border pl-4">
+              <a href={n.url} target="_blank" rel="noopener noreferrer" class="block font-display text-base leading-snug text-frontier-text hover:text-frontier-accent">
                 {n.title}
               </a>
-              <p class="mt-1 font-mono text-[11px] uppercase tracking-wide text-frontier-muted">
+              <p class="mt-1 font-mono text-[11px] uppercase tracking-wide text-frontier-text-muted">
                 {n.source}{n.publishedAt ? ` · ${fmtDate(n.publishedAt)}` : ''}
               </p>
-              {n.summary && <p class="mt-2 text-sm leading-relaxed text-frontier-muted">{n.summary}</p>}
+              {n.summary && <p class="mt-2 text-sm leading-relaxed text-frontier-text-muted">{n.summary}</p>}
             </li>
           ))}
         </ul>
       </section>
     </div>
 
-    <footer class="mt-16 border-t border-frontier-rule pt-6">
-      <p class="font-mono text-[11px] uppercase tracking-ui text-frontier-muted">
+    <footer class="mt-16 border-t border-frontier-border pt-6">
+      <p class="font-mono text-[11px] uppercase tracking-ui text-frontier-text-muted">
         Sources: arXiv (cs.AI · cs.LG · cs.CL) · {RSS_SOURCES.map((s) => s.name).join(' · ')} · Alpha Vantage · Finnhub.
         Page is server-rendered live on each request.
       </p>

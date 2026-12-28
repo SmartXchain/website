@@ -1,21 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sections } from '../lib/sections';
+import { getSection, sections, type SectionSlug } from '../lib/sections';
+import tailwindConfig from '../../tailwind.config.mjs';
 
-const palette: Array<[string, string]> = [
-  ['bg', '#0a0e0c'],
-  ['surface', '#0d1411'],
-  ['surface-deep', '#050807'],
-  ['border', '#1c2620'],
-  ['border-strong', '#2a3a30'],
-  ['signal', '#4ade80'],
-  ['signal-deep', '#0a6b4e'],
-  ['text', '#d8e6dc'],
-  ['text-muted', '#b8c8be'],
-  ['text-dim', '#6a8a7a'],
-  ['danger', '#f87171'],
-  ['warn', '#fbbf24'],
-];
+const colors = tailwindConfig.theme?.extend?.colors as { frontier: Record<string, string> };
+const palette = Object.entries(colors.frontier);
+const accent = (slug: SectionSlug) => `color:${getSection(slug).accentHex}`;
 ---
 
 <Base
@@ -120,7 +110,7 @@ const palette: Array<[string, string]> = [
         <p class="text-frontier-text">
           This is an example of <a
             href="#"
-            class="text-frontier-signal underline decoration-frontier-signal/30 underline-offset-4 hover:decoration-frontier-signal"
+            class="text-frontier-accent underline decoration-frontier-accent/40 underline-offset-4 hover:decoration-frontier-accent"
             >an inline link</a
           > inside body text.
         </p>
@@ -137,7 +127,7 @@ const palette: Array<[string, string]> = [
         <article class="border border-frontier-border bg-frontier-surface p-6">
           <div
             class="font-mono text-xs uppercase tracking-kicker"
-            style="color:#60a5fa"
+            style={accent('ai-lab')}
           >
             // ai-lab
           </div>
@@ -155,7 +145,7 @@ const palette: Array<[string, string]> = [
         <article class="border border-frontier-border bg-frontier-surface p-6">
           <div
             class="font-mono text-xs uppercase tracking-kicker"
-            style="color:#4ade80"
+            style={accent('chain-watch')}
           >
             // chain-watch
           </div>
@@ -173,7 +163,7 @@ const palette: Array<[string, string]> = [
         <article class="border border-frontier-border bg-frontier-surface p-6">
           <div
             class="font-mono text-xs uppercase tracking-kicker"
-            style="color:#c084fc"
+            style={accent('deep-tech')}
           >
             // deep-tech
           </div>

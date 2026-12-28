@@ -4,28 +4,24 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Behr Color of the Year palette. Names marked "deepened" or "derived"
+        // are adjusted from the paint color so small text meets WCAG AA.
         frontier: {
-          bg: '#F8F6F1',           // warm cream — page background
-          surface: '#EEEAE3',      // cards, sidebar
-          'surface-deep': '#E6E2DB', // code blocks, ticker
-          border: '#D4CFC8',       // all borders
-          'border-strong': '#B0AA9F', // hover borders
-          nav: '#1A2320',          // dark bookend — nav + footer bg
-          text: '#1A2320',         // primary text (same dark ink)
-          'text-muted': '#5C6B67', // body copy, excerpts
-          'text-dim': '#8FA49E',   // meta, kickers, timestamps
-          signal: '#596D69',       // Hidden Gem — primary accent
-          'signal-deep': '#3D5C55', // gradient stop, bar chart
-          danger: '#B85555',       // error states
-          warn: '#B87D1A',         // warning states
-        },
-        section: {
-          'chain-watch': '#3D7A6B',
-          'ai-lab': '#3B6FA0',
-          'deep-tech': '#7C4CA8',
-          markets: '#B87D1A',
-          research: '#2B7A6D',
-          opinion: '#B54B85',
+          bg: '#F1EDE1', // Blank Canvas (2023): page background
+          surface: '#E8E2D2', // derived: cards, sidebar
+          'surface-deep': '#DED7C4', // derived: code blocks
+          border: '#CFC7B2', // derived: all borders
+          'border-strong': '#A39B84', // derived: hover borders
+          nav: '#2B2A22', // Grounded, deepened: nav + footer bg
+          'nav-dim': '#BDB98F', // Back to Nature (2020): links on nav
+          text: '#25241D', // Grounded, deepened: primary text
+          'text-muted': '#4F5152', // Cracked Pepper (2024): body copy, excerpts
+          'text-dim': '#625F50', // Grounded, lightened: meta, timestamps
+          signal: '#565344', // Grounded (2027): primary color
+          'signal-deep': '#3B392E', // Grounded, deepened
+          accent: '#744245', // Rumors (2025): links and hover states
+          danger: '#9A3B36', // error states, falling prices
+          warn: '#7A5A12', // warning states
         },
       },
       fontFamily: {

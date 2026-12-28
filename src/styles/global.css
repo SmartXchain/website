@@ -64,7 +64,7 @@
     @apply mt-8 mb-2 font-display text-xl font-bold text-frontier-text;
   }
   .prose-frontier a {
-    @apply text-frontier-signal underline decoration-frontier-signal/40 underline-offset-4 transition-colors hover:decoration-frontier-signal;
+    @apply text-frontier-accent underline decoration-frontier-accent/40 underline-offset-4 transition-colors hover:decoration-frontier-accent;
   }
   .prose-frontier blockquote {
     @apply my-6 border-l-2 border-frontier-signal pl-5 italic text-frontier-text-muted;

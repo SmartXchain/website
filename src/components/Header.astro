@@ -8,10 +8,10 @@ const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
 
 <header
   transition:persist
-  class="sticky top-0 z-50 border-b border-frontier-border bg-frontier-nav/95 backdrop-blur supports-[backdrop-filter]:bg-frontier-nav/80"
+  class="sticky top-0 z-50 border-b border-frontier-nav bg-frontier-nav"
 >
   <div
-    class="container-wide flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-text-dim"
+    class="container-wide flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-nav-dim"
   >
     <a
       href="/"
@@ -33,7 +33,7 @@ const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
       <a href="/archive" class="transition-colors hover:text-frontier-bg">Archive</a>
       <a href="/search" class="transition-colors hover:text-frontier-bg">Search</a>
     </nav>
-    <div class="hidden text-frontier-text-dim md:block">{dateStr}</div>
+    <div class="hidden text-frontier-nav-dim md:block">{dateStr}</div>
   </div>
   <Ticker />
 </header>

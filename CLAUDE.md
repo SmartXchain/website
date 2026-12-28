@@ -53,8 +53,10 @@ for path in glob.glob('src/content/posts/*.mdx'):
 - Page is `noindex`, excluded from sitemap, disallowed in robots.txt.
 
 ## Theme
-- Light Editorial palette anchored on Behr 2026 Hidden Gem (`#596D69`).
-- `frontier-bg` = `#F8F6F1` (cream), `frontier-signal` = `#596D69` (jade), `frontier-nav` = `#1A2320` (dark nav/footer).
+- Light Editorial palette built from Behr Color of the Year picks, anchored on 2027 Grounded (`#565344`).
+- `frontier-bg` = `#F1EDE1` (Blank Canvas), `frontier-signal` = `#565344` (Grounded), `frontier-accent` = `#744245` (Rumors, links/hover), `frontier-nav` = `#2B2A22` (dark nav/footer; use `nav-dim` for text on it).
+- Keep small text at 4.5:1 contrast or better on both `bg` and `surface`.
+- `public/og.png` is the share image, rendered from `public/og.svg`; re-render it if the SVG changes.
 - Section accent colors in `src/lib/sections.ts` are light-mode mid-tones (not neons).
 
 ## Key files

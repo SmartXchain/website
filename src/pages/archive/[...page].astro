@@ -134,7 +134,7 @@ const jsonLd = {
       (page.url.prev || page.url.next) && (
         <nav class="ui-text mt-12 flex items-center justify-between border-t border-frontier-border pt-6">
           {page.url.prev ? (
-            <a href={page.url.prev} class="hover:text-frontier-signal">
+            <a href={page.url.prev} class="hover:text-frontier-accent">
               ← Newer
             </a>
           ) : (
@@ -144,7 +144,7 @@ const jsonLd = {
             Page {page.currentPage} / {page.lastPage}
           </span>
           {page.url.next ? (
-            <a href={page.url.next} class="hover:text-frontier-signal">
+            <a href={page.url.next} class="hover:text-frontier-accent">
               Older →
             </a>
           ) : (
