@@ -14,7 +14,7 @@ const section = getSection(post.data.category);
   href={`/posts/${post.slug}`}
   class="group block border-b border-frontier-border py-5"
 >
-  <div class="grid grid-cols-[80px_120px_1fr] items-baseline gap-4 md:grid-cols-[100px_140px_1fr_80px]">
+  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:grid md:grid-cols-[100px_140px_1fr_80px] md:gap-4">
     <div class="ui-text">{formatShortDate(post.data.date)}</div>
     <div
       class="font-mono text-xs uppercase tracking-kicker"
@@ -22,7 +22,7 @@ const section = getSection(post.data.category);
     >
       {section.name}
     </div>
-    <div class="font-display text-base font-semibold leading-snug text-frontier-text transition-colors group-hover:text-frontier-accent md:text-lg">
+    <div class="w-full font-display text-lg font-semibold leading-snug text-frontier-text transition-colors group-hover:text-frontier-accent">
       {post.data.title}
     </div>
     <div class="hidden ui-text text-right md:block">

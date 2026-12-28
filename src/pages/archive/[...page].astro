@@ -224,6 +224,7 @@ const jsonLd = {
     });
   };
 
-  init();
+  // Also fires on the first load, so init must not be called directly:
+  // two click handlers per chip cancel each other out.
   document.addEventListener('astro:page-load', init);
 </script>

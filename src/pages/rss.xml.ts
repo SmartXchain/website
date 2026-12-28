@@ -13,6 +13,7 @@ export async function GET(context: APIContext) {
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
     site: context.site ?? SITE.url,
+    trailingSlash: false,
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,

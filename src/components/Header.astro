@@ -2,9 +2,6 @@
 import Ticker from './Ticker.astro';
 import { sections } from '../lib/sections';
 
-const now = new Date();
-const dateStr = now.toISOString().slice(2, 10).replace(/-/g, '.');
-
 const menuLinks = [
   ...sections.map((s) => ({ href: `/${s.slug}`, label: s.name })),
   { href: '/archive', label: 'Archive' },
@@ -19,7 +16,7 @@ const menuLinks = [
   class="sticky top-0 z-50 border-b border-frontier-nav bg-frontier-nav"
 >
   <div
-    class="container-wide relative flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-nav-dim"
+    class="on-dark container-wide relative flex items-center justify-between gap-6 py-4 font-mono text-xs uppercase tracking-kicker text-frontier-nav-dim"
   >
     <a
       href="/"
@@ -41,7 +38,7 @@ const menuLinks = [
       <a href="/archive" class="transition-colors hover:text-frontier-bg">Archive</a>
       <a href="/search" class="transition-colors hover:text-frontier-bg">Search</a>
     </nav>
-    <div class="hidden text-frontier-nav-dim md:block">{dateStr}</div>
+    <div class="hidden min-w-[8ch] text-frontier-nav-dim md:block" data-today></div>
     <details class="group md:hidden" data-mobile-menu>
       <summary
         class="-my-3 flex min-h-11 cursor-pointer list-none items-center px-2 text-frontier-bg [&::-webkit-details-marker]:hidden"
@@ -70,6 +67,12 @@ const menuLinks = [
 </header>
 
 <script>
+  // Set in the browser: pages are prerendered, so a build-time date goes stale.
+  document.addEventListener('astro:page-load', () => {
+    const el = document.querySelector('[data-today]');
+    if (el) el.textContent = new Date().toISOString().slice(2, 10).replace(/-/g, '.');
+  });
+
   // The header persists across view transitions, so the open menu has to be
   // closed explicitly. It still opens and closes without JavaScript.
   const menu = () => document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
