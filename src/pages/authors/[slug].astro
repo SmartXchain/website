@@ -45,21 +45,21 @@ const posts = sortByDateDesc(
     <div class="mt-6 flex flex-wrap gap-5 ui-text">
       {
         author.data.twitter && (
-          <a href={`https://twitter.com/${author.data.twitter}`} class="hover:text-frontier-signal" rel="me noopener">
+          <a href={`https://twitter.com/${author.data.twitter}`} class="hover:text-frontier-accent" rel="me noopener">
             @{author.data.twitter}
           </a>
         )
       }
       {
         author.data.github && (
-          <a href={`https://github.com/${author.data.github}`} class="hover:text-frontier-signal" rel="me noopener">
+          <a href={`https://github.com/${author.data.github}`} class="hover:text-frontier-accent" rel="me noopener">
             github.com/{author.data.github}
           </a>
         )
       }
       {
         author.data.site && (
-          <a href={author.data.site} class="hover:text-frontier-signal" rel="me noopener">
+          <a href={author.data.site} class="hover:text-frontier-accent" rel="me noopener">
             {author.data.site.replace(/^https?:\/\//, '')}
           </a>
         )

@@ -14,48 +14,52 @@ export interface Section {
   accentHex: string;
 }
 
+// Accents come from Behr Color of the Year and trend palettes, deepened where
+// needed so small labels meet WCAG AA on both page and card backgrounds:
+// Hidden Gem (2026), Mozart, Rumors (2025), Back to Nature (2020),
+// Blueprint (2019), Smokey Claret.
 export const sections: Section[] = [
   {
     slug: 'chain-watch',
     name: 'Chain Watch',
     short: 'Chain',
     blurb: 'L1/L2 protocols, onchain flows, regulation.',
-    accentHex: '#3D7A6B',
+    accentHex: '#4D615D',
   },
   {
     slug: 'ai-lab',
     name: 'AI Lab',
     short: 'AI',
     blurb: 'Frontier models, agents, benchmarks, alignment.',
-    accentHex: '#3B6FA0',
+    accentHex: '#485480',
   },
   {
     slug: 'deep-tech',
     name: 'Deep Tech',
     short: 'Deep',
     blurb: 'Fusion, quantum, biotech, robotics, hard tech.',
-    accentHex: '#7C4CA8',
+    accentHex: '#744245',
   },
   {
     slug: 'markets',
     name: 'Markets',
     short: 'Markets',
     blurb: 'Funding, M&A, public-market signal.',
-    accentHex: '#B87D1A',
+    accentHex: '#666233',
   },
   {
     slug: 'research',
     name: 'Research',
     short: 'Research',
     blurb: 'Long-form deep dives, original analysis.',
-    accentHex: '#2B7A6D',
+    accentHex: '#3F6472',
   },
   {
     slug: 'opinion',
     name: 'Opinion',
     short: 'Opinion',
     blurb: "Editor's note, guest essays, hot takes.",
-    accentHex: '#B54B85',
+    accentHex: '#745C58',
   },
 ];
 

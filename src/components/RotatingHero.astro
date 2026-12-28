@@ -32,7 +32,7 @@ const slides = await Promise.all(
           >
             // Lead Story — {section.name}
           </div>
-          <h2 class="mt-0 max-w-[22ch] font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-frontier-text transition-colors group-hover:text-frontier-signal md:text-6xl">
+          <h2 class="mt-0 max-w-[22ch] font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-frontier-text transition-colors group-hover:text-frontier-accent md:text-6xl">
             {post.data.title}
           </h2>
           <p class="mt-5 max-w-prose text-lg text-frontier-text-muted md:text-xl">
@@ -57,43 +57,34 @@ const slides = await Promise.all(
 </div>
 
 <script>
-  const wrap = document.getElementById('rotating-hero');
-  if (wrap) {
+  const INTERVAL = 10_000;
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  const init = () => {
+    clearInterval(timer);
+    const wrap = document.getElementById('rotating-hero');
+    if (!wrap) return;
     const slides = wrap.querySelectorAll<HTMLElement>('.hero-slide');
-    if (slides.length > 1) {
-      const INTERVAL = 10_000;
-      let current = 0;
-      let timer: ReturnType<typeof setInterval> | null = null;
-      let paused = false;
+    if (slides.length < 2) return;
 
-      function goTo(idx: number) {
-        slides[current].classList.remove('active');
-        current = ((idx % slides.length) + slides.length) % slides.length;
-        slides[current].classList.add('active');
-        const bar = slides[current].querySelector<HTMLElement>('.hero-progress');
-        if (bar) {
-          bar.style.animation = 'none';
-          bar.getBoundingClientRect(); // force reflow to restart animation
-          bar.style.animation = '';
-        }
-        restartTimer();
-      }
+    let current = 0;
+    const goTo = (idx: number) => {
+      slides[current].classList.remove('active');
+      current = idx % slides.length;
+      slides[current].classList.add('active');
+    };
+    const start = () => {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), INTERVAL);
+    };
 
-      function restartTimer() {
-        if (timer) clearInterval(timer);
-        if (!paused) timer = setInterval(() => goTo(current + 1), INTERVAL);
-      }
+    wrap.addEventListener('mouseenter', () => clearInterval(timer));
+    wrap.addEventListener('mouseleave', start);
+    start();
+  };
 
-      wrap.addEventListener('mouseenter', () => {
-        paused = true;
-        if (timer) clearInterval(timer);
-      });
-      wrap.addEventListener('mouseleave', () => {
-        paused = false;
-        restartTimer();
-      });
-
-      restartTimer();
-    }
-  }
+  // Fires on first load and after every view transition, so the rotation
+  // restarts when a reader navigates back to the homepage.
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => clearInterval(timer));
 </script>

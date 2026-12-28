@@ -113,7 +113,7 @@ const articleJsonLd = {
             href={post.data.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 border border-frontier-border px-2 py-0.5 font-mono text-xs uppercase tracking-ui text-frontier-text-dim transition-colors hover:border-frontier-signal hover:text-frontier-signal"
+            class="inline-flex items-center gap-1 border border-frontier-border px-2 py-0.5 font-mono text-xs uppercase tracking-ui text-frontier-text-dim transition-colors hover:border-frontier-signal hover:text-frontier-accent"
           >
             Source →
           </a>
@@ -146,7 +146,7 @@ const articleJsonLd = {
           {post.data.tags.map((tag) => (
             <a
               href={`/tags/${tag}`}
-              class="font-mono text-xs uppercase tracking-ui text-frontier-text-dim transition-colors hover:text-frontier-signal"
+              class="font-mono text-xs uppercase tracking-ui text-frontier-text-dim transition-colors hover:text-frontier-accent"
             >
               #{tag}
             </a>
@@ -163,7 +163,7 @@ const articleJsonLd = {
             class="group border border-frontier-border p-5 transition-colors hover:border-frontier-border-strong"
           >
             <div class="ui-text">← Newer</div>
-            <div class="mt-1 text-base font-semibold text-frontier-text group-hover:text-frontier-signal">
+            <div class="mt-1 text-base font-semibold text-frontier-text group-hover:text-frontier-accent">
               {newer.data.title}
             </div>
           </a>
@@ -178,7 +178,7 @@ const articleJsonLd = {
             class="group border border-frontier-border p-5 transition-colors hover:border-frontier-border-strong md:text-right"
           >
             <div class="ui-text">Older →</div>
-            <div class="mt-1 text-base font-semibold text-frontier-text group-hover:text-frontier-signal">
+            <div class="mt-1 text-base font-semibold text-frontier-text group-hover:text-frontier-accent">
               {older.data.title}
             </div>
           </a>
