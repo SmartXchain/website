@@ -1,0 +1,70 @@
+---
+title: "Anthropic built a programming language that makes AI prove its code works"
+date: 2026-12-28T17:30:00Z
+author: hector-garza
+category: ai
+tags: ["anthropic", "rattle", "ai-coding", "formal-verification", "software"]
+excerpt: "AI can write code faster than people can check it. Anthropic's experimental language, Rattle, asks for a mathematical proof instead. Within days, a programmer found three bugs that the proof had missed. Both halves of that story matter."
+featured: false
+draft: false
+sourceUrl: "https://github.com/anthropics/rattle"
+---
+
+AI now writes code faster than anyone can read it. So who checks it?
+
+Anthropic, the company behind Claude, has an unusual answer: make the code come with a proof. On December 17 it released [Rattle](https://github.com/anthropics/rattle), an experimental programming language designed for a future in which, as the project puts it, AI models "write most code."
+
+## A contract, then a proof
+
+Most software is checked by testing. You try a lot of cases and hope you didn't miss one.
+
+Rattle works more like a contract. A programmer states what a piece of code needs and what it promises in return. For example: give me a valid position in this list, and I will return the item stored there. A separate checker then confirms, mathematically, that the code keeps its promise every time, not just in the cases someone tried.
+
+If the proof fails, the code doesn't pass. The hope is that people could review a short contract and leave the long, tedious proof to an AI.
+
+The idea is decades old, and Anthropic credits a long list of earlier research. Proofs have usually taken too much expert labor for everyday software. Anthropic's bet is that smarter AI models can do more of that work.
+
+## What it can do so far
+
+Rattle looks a lot like Rust, a popular language known for preventing memory errors. Its proofs are meant to reach all the way down to the actual bytes the processor runs.
+
+One demo is a tool for zlib, a very common compression format. Anthropic says its proven version unpacks files [about 1.5 times as fast](https://github.com/anthropics/rattle) as the fastest unproven one it tested. That is the company's own benchmark, and it calls the result preliminary.
+
+## Then someone found three bugs
+
+Within two days of the release, programmer Modestas Valauskas published [three bugs in Rattle's parser](https://modulovalue.com/blog/bugs-in-a-verified-parser/), the part that reads the code a programmer types. That parser had been proven correct.
+
+The bugs are small. Rattle rejects a few unusual but reasonable-looking programs. What matters is why the proof didn't catch them: it wasn't wrong. The parser did exactly what its written rules said. The rules themselves were off.
+
+A proof, Valauskas wrote, "can't prove that the specification says what its authors meant."
+
+Think of a builder who follows the blueprint perfectly, when the blueprint left out a door.
+
+## The fine print
+
+Anthropic is open about the gaps. Its [list of known weaknesses](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) says:
+
+- **The first step isn't proven.** Translating what a programmer writes into Rattle's internal form is taken on trust, and it "silently miscompiles some programs."
+- **The checker is new.** No person has read its core line by line.
+- **Contracts can mislead.** One can promise less than it appears to, with no warning.
+- **Some things aren't covered.** Rattle makes no claims about speed, memory use or certain kinds of information leaks.
+
+The company says not to use it for real products. It also says the project is not maintained and is not accepting contributions.
+
+## Why it matters if you don't write code
+
+Software runs your bank, your car and your hospital. If AI writes more of it, "the AI said it was fine" is not good enough. A proof that a separate program can check is a much stronger answer.
+
+But it moves the human job rather than removing it. Someone still has to decide what the software should do, write that down precisely, and notice what was left out. Anthropic itself lists making contracts readable to non-specialists as an open question.
+
+It is also worth remembering who is asking. Anthropic sells AI that writes code, so it gains if people come to trust that code.
+
+## What to watch
+
+1. **Real use.** A demo is not a product. The test is whether anyone outside Anthropic relies on proven code for something important.
+2. **Who keeps it going.** With Anthropic not maintaining the public version, any future for it may depend on others.
+3. **Readable contracts.** If only experts can understand the promise, everyone else is still taking someone's word for it.
+
+Rattle won't tell you whether AI-written software is what you wanted. It can tell you, within limits, whether it is what you asked for. That is real progress, and the difference between the two is where people still come in.
+
+*Disclosure: this article was drafted with help from Claude, which is made by Anthropic.*
