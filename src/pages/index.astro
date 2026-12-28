@@ -29,9 +29,9 @@ const categoryGrid = sortByDateDesc(
     .filter((p): p is Post => p !== undefined),
 ).slice(0, 3);
 
-// Signal of week: latest research post, fallback to second-most-recent overall
+// Signal of week: latest deep research post, fallback to second-most-recent overall
 const signalOfWeek =
-  sorted.find((p) => p.data.category === 'research') ?? sorted[1];
+  sorted.find((p) => p.data.category === 'deep-research') ?? sorted[1];
 ---
 
 <Base title="SmartXChain — Signal from the frontier">
@@ -73,7 +73,7 @@ const signalOfWeek =
 
   <section class="container-wide py-16">
     <div class="kicker">// Sections</div>
-    <div class="mt-6 grid gap-3 md:grid-cols-3">
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">
       {
         sections.map((s) => (
           <a

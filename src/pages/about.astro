@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { sections } from '../lib/sections';
 import { SITE } from '../lib/site';
 ---
 
@@ -15,9 +16,8 @@ import { SITE } from '../lib/site';
 
     <div class="prose-frontier mt-10">
       <p>
-        SmartXChain is a specialist publication covering the convergence of
-        Web3, AI, and emerging deep tech — the technologies reshaping how
-        value, intelligence, and infrastructure are exchanged.
+        SmartXChain is an independent publication about AI: the politics around
+        it, the companies behind it, and the research coming next.
       </p>
 
       <p>
@@ -29,12 +29,7 @@ import { SITE } from '../lib/site';
 
       <h2>What we cover</h2>
       <ul>
-        <li><strong>Chain Watch</strong> — L1/L2 protocols, onchain flows, regulation</li>
-        <li><strong>AI Lab</strong> — frontier models, agents, benchmarks, alignment</li>
-        <li><strong>Deep Tech</strong> — fusion, quantum, biotech, robotics, hard tech</li>
-        <li><strong>Markets</strong> — funding, M&amp;A, public-market signal</li>
-        <li><strong>Research</strong> — long-form deep dives, original analysis</li>
-        <li><strong>Opinion</strong> — editor's note, guest essays, hot takes</li>
+        {sections.map((s) => <li><strong>{s.name}</strong> — {s.blurb}</li>)}
       </ul>
 
       <h2>How we work</h2>

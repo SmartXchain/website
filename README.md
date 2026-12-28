@@ -1,6 +1,6 @@
 # SmartXChain — Frontier
 
-A specialist publication for Web3, AI, and deep tech. **Signal from the frontier.**
+Independent coverage of AI, the politics around it, the companies behind it, and the research coming next. **Signal from the frontier.**
 
 Built with [Astro](https://astro.build) + MDX + Tailwind. Hosted on Cloudflare Pages.
 
@@ -50,7 +50,7 @@ Quick frontmatter cheatsheet:
 title: "Your headline"
 date: 2026-05-23T06:14:00Z
 author: hector-garza
-category: chain-watch    # or ai-lab, deep-tech, markets, research, opinion
+category: ai             # or politics, markets, deep-research
 tags: ["tag-one", "tag-two"]
 excerpt: "One-sentence hook (max 280 chars)."
 featured: false

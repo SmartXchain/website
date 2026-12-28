@@ -5,7 +5,7 @@ export const SITE = {
   name: 'SmartXChain',
   tagline: 'Signal from the frontier',
   description:
-    'A specialist publication for Web3, AI, and deep tech. Signal from the frontier.',
+    'Independent coverage of AI, the politics around it, the companies behind it, and the research coming next.',
   url: 'https://smartxchain.com',
   // Newsletter — Buttondown.email integration.
   buttondownUsername: 'smartxchain',

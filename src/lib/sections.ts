@@ -1,10 +1,4 @@
-export type SectionSlug =
-  | 'chain-watch'
-  | 'ai-lab'
-  | 'deep-tech'
-  | 'markets'
-  | 'research'
-  | 'opinion';
+export type SectionSlug = 'ai' | 'politics' | 'markets' | 'deep-research';
 
 export interface Section {
   slug: SectionSlug;
@@ -16,50 +10,35 @@ export interface Section {
 
 // Accents come from Behr Color of the Year and trend palettes, deepened where
 // needed so small labels meet WCAG AA on both page and card backgrounds:
-// Hidden Gem (2026), Mozart, Rumors (2025), Back to Nature (2020),
-// Blueprint (2019), Smokey Claret.
+// Mozart, Rumors (2025), Back to Nature (2020), Blueprint (2019).
 export const sections: Section[] = [
   {
-    slug: 'chain-watch',
-    name: 'Chain Watch',
-    short: 'Chain',
-    blurb: 'L1/L2 protocols, onchain flows, regulation.',
-    accentHex: '#4D615D',
-  },
-  {
-    slug: 'ai-lab',
-    name: 'AI Lab',
+    slug: 'ai',
+    name: 'AI',
     short: 'AI',
-    blurb: 'Frontier models, agents, benchmarks, alignment.',
+    blurb: 'What AI changes for jobs, safety, energy and daily life.',
     accentHex: '#485480',
   },
   {
-    slug: 'deep-tech',
-    name: 'Deep Tech',
-    short: 'Deep',
-    blurb: 'Fusion, quantum, biotech, robotics, hard tech.',
+    slug: 'politics',
+    name: 'Politics & Tech',
+    short: 'Politics',
+    blurb: 'Where technology meets power: laws, elections and opinion.',
     accentHex: '#744245',
   },
   {
     slug: 'markets',
     name: 'Markets',
     short: 'Markets',
-    blurb: 'Funding, M&A, public-market signal.',
+    blurb: 'The hot tech companies, their money and their bets.',
     accentHex: '#666233',
   },
   {
-    slug: 'research',
-    name: 'Research',
+    slug: 'deep-research',
+    name: 'Deep Research',
     short: 'Research',
-    blurb: 'Long-form deep dives, original analysis.',
+    blurb: 'New models, quantum, fusion and robotics, explained plainly.',
     accentHex: '#3F6472',
-  },
-  {
-    slug: 'opinion',
-    name: 'Opinion',
-    short: 'Opinion',
-    blurb: "Editor's note, guest essays, hot takes.",
-    accentHex: '#745C58',
   },
 ];
 

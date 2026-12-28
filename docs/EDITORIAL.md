@@ -8,7 +8,7 @@ This doc is the source of truth for how SmartXChain articles are written and pub
 - **Signal over noise.** Every article should answer: *what changed, why does it matter, what do I do with it.* If you can't answer the third question, the article isn't ready.
 - **Builders and investors.** Reader is technical and busy. They know what an L2 is. They don't need to be re-taught market structure.
 - **Confident, never hedged into meaninglessness.** "We think X is happening" beats "some observers have speculated that X may potentially be a thing."
-- **Brevity.** Default length: 400–800 words. Long-form deep dives (Research section) can go to 2,500. Above that, ask if you're really writing one piece or three.
+- **Brevity.** Default length: 400–800 words. Long-form deep dives (Deep Research section) can go to 2,500. Above that, ask if you're really writing one piece or three.
 
 ## Sections
 
@@ -16,12 +16,10 @@ Pick exactly one. If a piece could go in two, pick the one closer to the *conseq
 
 | Slug | When to use |
 |---|---|
-| `chain-watch` | L1/L2 protocols, onchain flows, regulatory news affecting crypto |
-| `ai-lab` | Frontier model releases, agent infra, evals, alignment, AI safety |
-| `deep-tech` | Fusion, quantum, biotech, robotics, semiconductors, hard sciences |
-| `markets` | Funding rounds, M&A, public-market signal, IPOs |
-| `research` | Long-form original analysis, multi-week deep dives, original data |
-| `opinion` | Editor's note, guest essays, deliberately argumentative takes |
+| `ai` | What AI changes for jobs, safety, energy and daily life; notable model and agent news |
+| `politics` | Laws, elections and regulation around tech, including crypto policy; opinion pieces |
+| `markets` | Hot tech companies: funding, earnings, valuations, spending |
+| `deep-research` | New model ideas, quantum, fusion, robotics and other hard science, explained plainly |
 
 ## File naming
 
@@ -41,7 +39,7 @@ title: "Anthropic's Opus 4.7 makes a quiet claim on the agent economy"
 date: 2026-05-23T06:14:00Z          # ISO datetime, UTC
 updatedAt: 2026-05-23T10:00:00Z     # optional, only if you've updated
 author: hector-garza                # references src/content/authors/<slug>.yaml
-category: ai-lab                    # one of the six section slugs above
+category: ai                        # one of the four section slugs above
 tags: ["anthropic", "agents"]       # lowercase, short, reusable
 excerpt: "One-sentence hook. Max 280 chars. Appears in cards and OG."
 featured: false                     # true = candidate for homepage hero
@@ -57,7 +55,7 @@ heroAlt: "Description for screen readers"
 | `date` | ✓ | ISO 8601 UTC. Use the time the article actually went live. |
 | `updatedAt` | | Set when material edits are made post-publish. |
 | `author` | ✓ | Filename of an entry in `src/content/authors/`. |
-| `category` | ✓ | One of the six section slugs. |
+| `category` | ✓ | One of the four section slugs. |
 | `tags` | | 2–5 tags. Lowercase, hyphenated, semantically tight. |
 | `excerpt` | ✓ | The one-sentence summary. Max 280 chars. Show, don't tease. |
 | `featured` | | Only one post should be `true` at a time. |
