@@ -1,2 +1,12 @@
 /archive / 301
 /archive/* / 301
+/ai-lab /ai 301
+/ai-lab/* /ai/:splat 301
+/chain-watch /politics 301
+/chain-watch/* /politics/:splat 301
+/opinion /politics 301
+/opinion/* /politics/:splat 301
+/deep-tech /deep-research 301
+/deep-tech/* /deep-research/:splat 301
+/research /deep-research 301
+/research/* /deep-research/:splat 301

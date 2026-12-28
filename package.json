@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "SmartXChain — Frontier. A specialist publication for Web3, AI, and deep tech.",
+  "description": "SmartXChain — Frontier. Independent coverage of AI, the politics around it, the companies behind it, and the research coming next.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

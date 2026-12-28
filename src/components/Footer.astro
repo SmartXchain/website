@@ -1,5 +1,6 @@
 ---
 import { sections } from '../lib/sections';
+import { SITE } from '../lib/site';
 import SubscribeBox from './SubscribeBox.astro';
 const year = new Date().getFullYear();
 ---
@@ -14,8 +15,7 @@ const year = new Date().getFullYear();
         <span aria-hidden>▲</span> SMARTXCHAIN
       </a>
       <p class="mt-4 max-w-prose text-sm text-frontier-nav-dim">
-        Signal from the frontier. A specialist publication covering the
-        convergence of Web3, AI, and deep tech.
+        {SITE.description}
       </p>
       <div class="mt-6">
         <SubscribeBox compact />
