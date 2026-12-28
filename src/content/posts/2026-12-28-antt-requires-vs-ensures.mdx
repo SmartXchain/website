@@ -1,0 +1,92 @@
+---
+title: "Requires vs. ensures: the two words that decide what proven code proves"
+date: 2026-12-28T18:00:00Z
+author: hector-garza
+category: deep-research
+tags: ["antt", "rattle", "anthropic", "formal-verification", "proof-assistant"]
+excerpt: "AnTT is the proof checker behind Anthropic's Rattle language. The contracts it checks come down to two words. One says what the code needs, the other what it promises. Get either wrong and a perfect proof can mean very little."
+featured: false
+draft: false
+sourceUrl: "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+---
+
+We recently looked at [Rattle](/posts/2026-12-28-anthropic-rattle-verified-code), Anthropic's experimental language for code that comes with a mathematical proof. This is a closer look at the part that decides what gets proven.
+
+That part is [AnTT](https://github.com/anthropics/rattle/blob/main/antt/README.md), pronounced "ant." It is a proof assistant: a program that checks a mathematical argument step by step and rejects it if any step doesn't follow. Rattle's contracts and proofs are written in it.
+
+You don't need to read a proof to judge a contract. You do need to understand two words.
+
+## Two sides of a deal
+
+- **`requires`** is what must be true before the code runs. The *caller*, meaning whoever uses the code, has to prove it.
+- **`ensures`** is what will be true when the code finishes. The *code itself* has to prove it.
+
+Think of a coat check. It requires a valid ticket. It ensures you get your own coat back. Show up without a ticket and the promise doesn't apply.
+
+## Requires: the caller's job
+
+Here is a shortened example from [Rattle's own documentation](https://github.com/anthropics/rattle). It fetches one item from a list:
+
+```rust
+pub fn at(&self, index: usize) -> &T
+    requires { index < length self.now }
+```
+
+In plain words: only ask for a position that exists. Ask a five-item list for its ninth item and your code won't pass verification.
+
+There is a benefit. Because every verified caller has already proven the position is valid, the code doesn't need to check again while running.
+
+There is also a risk. [The guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) says of `requires`: "Nothing checks it at run time." If the calling code was never verified, no alarm goes off.
+
+## Ensures: the code's job
+
+This one, from the guide, returns the larger of two numbers:
+
+```rust
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+```
+
+In plain words: the answer equals the larger of `x` and `y`. The three-line equals sign means "is equal to," and `specs.larger` is a separate definition of what "larger" means.
+
+The small print is in the timing. An `ensures` promise holds *if the function returns*. Code that crashes or runs forever hasn't broken it. That is what the `#[total]` label is for: it adds a promise that the code won't crash with an error and will finish. Even then, a program can still run out of memory.
+
+## Side by side
+
+| | `requires` | `ensures` |
+|---|---|---|
+| **When it applies** | Before the code runs | When the code returns |
+| **Who must prove it** | The caller | The code itself |
+| **Who can rely on it** | The code itself | The caller |
+| **If it is too weak** | The code is harder to prove | The promise means little |
+| **If it is too strict** | Few can use the code | The code is harder to prove |
+
+## How a true proof can mislead you
+
+Here are two traps, using examples of our own.
+
+**A promise that is too weak.** Suppose the contract for "larger of two numbers" said only that the answer is at least as big as both. That sounds right. But these numbers can't go above 255, so code that always answers 255 would pass. The proof would be valid and the code useless. The missing piece is that the answer must also *be* one of the two numbers.
+
+**A requirement nobody can meet.** Suppose a contract required a number to be both above 10 and below 5. No such number exists, so the code can never be properly called, and it can "prove" any promise at all. It has promised you the moon, on a condition that never happens.
+
+AnTT would be right to accept both. Its job is to check that the proof matches the contract, not that the contract matches what you wanted.
+
+## Can you trust the checker?
+
+More than a hunch, less than a mature tool. Anthropic's [own overview](https://github.com/anthropics/rattle/blob/main/antt/docs/overview.md) is blunt about it. AnTT is three months old, and the current versions of its core are "only days old." It was "written and attacked by one family of models, and no outside person has audited it."
+
+It does have safeguards. A small core rechecks every proof the larger system produces, and a second, slower core can check it again. Anthropic says it has proven a key property of that second core, but it hasn't published the proof.
+
+## What to ask when someone says "proven"
+
+You can ask these without reading any code:
+
+1. **What does it require?** Those are the conditions under which the promise counts.
+2. **What does it ensure?** Anything not listed was not proven.
+3. **Would a useless program pass?** If so, the promise is too weak.
+4. **Who checked the checker?**
+
+AI may well take over writing the proofs. Deciding what to require and what to ensure is a different kind of work, because it means knowing what you want. For now, that part is still ours.
+
+*Disclosure: this article was drafted with help from Claude, which is made by Anthropic.*
