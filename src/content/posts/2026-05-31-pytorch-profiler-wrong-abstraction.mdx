@@ -1,33 +1,41 @@
 ---
-title: "Hugging Face is chasing the deployer, and torch.profiler is the wrong abstraction"
+title: "Why is your AI app slow? Start with the whole request, not the GPU."
 date: 2026-05-31T11:00:00Z
+updatedAt: 2026-12-28T01:00:00Z
 author: hector-garza
 category: ai
 tags: ["pytorch", "profiling", "ml-tools", "deployers", "huggingface"]
-excerpt: "Hugging Face publishing a beginner's torch.profiler guide tells you where their content strategy is going: the deployer and the researcher, not the API customer. The tutorial is correct. The abstraction it teaches is wrong for the work that matters now."
+excerpt: "Hugging Face's guide to PyTorch's profiler is a good way to learn what a GPU is doing. But if you run an AI product, the delay may be somewhere the profiler isn't looking. Measure the whole request first."
 featured: false
 draft: false
 sourceUrl: "https://huggingface.co/blog/torch-profiler"
 ---
 
-Hugging Face published part one of a beginner's guide to `torch.profiler` this week. On its own, it is a good tutorial — clearly written, focused on a real tool. As a strategy signal, it is more interesting than the content. HF is putting craft content for deployers and researchers at the top of its blog, not API onboarding for end users. That is the company telling you who it expects to matter in the next eighteen months.
+*Updated December 28, 2026. The first version said PyTorch's profiler lacks timeline views. That was wrong: it has them, and the guide teaches them. We have corrected the argument.*
 
-The thesis here has two parts. First: deployers are the new customer profile worth chasing. Second: `torch.profiler` is the wrong tool to put in their hands as the first abstraction.
+On May 29, Hugging Face published [a beginner's guide to torch.profiler](https://huggingface.co/blog/torch-profiler), the tool that shows what PyTorch is doing while a model runs. A [second part](https://huggingface.co/blog/torch-mlp-fusion) followed on June 11.
 
-## The deployer is back
+It is a good guide. It covers the summary table, which shows where time went, and the trace, which lays out CPU and GPU work on a timeline you can open in a viewer called Perfetto. If you want to know why a model is slow, start there.
 
-Two years ago, the consensus customer for inference tooling was the API consumer. You hit an endpoint, you paid per token, you did not care what hardware ran underneath. That model worked for chatbots. It does not work for the workloads people now actually ship — agent loops with high per-task token budgets, batch reasoning jobs, on-device or VPC inference where the latency tail matters more than the average.
+If you want to know why your product is slow, start one step earlier.
 
-Those workloads run on infrastructure the deployer owns or rents. The deployer needs to understand throughput, memory pressure, kernel launches, host-device transfer. The skill stack that used to live inside hyperscaler ML platform teams is migrating outward, into product engineering. HF's content shift tracks that migration.
+## A request is more than a model
 
-## torch.profiler is for kernel authors, not deployers
+When someone waits for an AI answer, the model is only part of the wait. The request may sit in a queue. It gets grouped with others. Text is converted into tokens. The system may call a database or another service, and an agent may repeat all of that many times.
 
-Here is where I think the tutorial misleads. `torch.profiler` produces function-level statistics: which CUDA kernels ran, how long they took, what the host-device gap looked like. That is useful information if you are writing a new attention kernel or hunting a regression in PyTorch itself. It is the wrong default view for a deployer trying to figure out why their agent is slow.
+A profiler attached to the model code sees the model code. It will not show you a request waiting in line on another machine.
 
-The deployer's actual question is almost never "which kernel is hot." It is "where does my latency go on a real request, end to end, including the framework, the serving layer, the network, and the model." Answering that requires trace-timeline tooling — flamegraphs of real requests, span-level instrumentation, distributed traces that cross process boundaries. `torch.profiler` is a microscope when the deployer needs a wide-angle lens.
+## Two tools, two questions
 
-## Where the gap is
+- **Where did this request spend its time?** Use request tracing, which follows one request through every service it touches.
+- **Why is the model step slow?** Use torch.profiler, which shows the operations inside that step.
 
-The tutorial is correct in what it says. What it does not say is that most deployer-side performance problems live above the layer `torch.profiler` sees. Tokenizer cost, batching strategy, scheduler behavior, KV cache eviction, the queueing model in front of the GPU — these are the levers that move real production latency.
+The order matters. Speeding up the model by 20% does little if most of the wait is in the queue.
 
-The honest follow-up post is not "Profiling in PyTorch, part two." It is a post about end-to-end inference tracing for serving stacks, ideally with vLLM, TGI, or SGLang traces alongside the PyTorch view. HF is in the best possible position to write that post. They have the deployer audience and the serving stack. I would read it the moment it shipped.
+## A simple way to start
+
+1. Time a real request from start to finish.
+2. Split it into waiting, preparing, model time and everything else.
+3. Work on the biggest piece. If that is model time, open the profiler.
+
+More companies now run their own models instead of only calling someone else's. That makes this a skill for product teams, not just specialists. Hugging Face is teaching the second question well. I would love to see it take on the first.

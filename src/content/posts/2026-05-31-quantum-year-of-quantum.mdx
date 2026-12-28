@@ -1,43 +1,40 @@
 ---
-title: "2026 is the UN Year of Quantum. For once, the milestone is real."
+title: "Quantum computers got more useful in 2026. Most businesses can still wait."
 date: 2026-05-31T17:30:00Z
+updatedAt: 2026-12-28T01:00:00Z
 author: hector-garza
 category: deep-research
-tags: ["quantum-computing", "quantum", "hardware", "error-correction", "ibm", "d-wave"]
-excerpt: "The UN declared 2026 the Year of Quantum, and the timing isn't ceremonial. The industry crossed the threshold where adding qubits reduces error rates. IBM simulated a 303-atom protein on a hybrid. The hype and the reality are both real."
+tags: ["quantum-computing", "quantum", "error-correction", "ibm", "google"]
+excerpt: "IBM and Cleveland Clinic went from modeling a 303-atom protein to one with 12,635 atoms within months. That is real progress. It is not yet a reason for most companies to buy anything."
 featured: false
 draft: true
-sourceUrl: "https://spectrum.ieee.org/neutral-atom-quantum-computing"
+sourceUrl: "https://www.ibm.com/quantum/blog/cleveland-clinic-protein-qcsc"
 ---
 
-The United Nations declared 2026 the International Year of Quantum Science and Technology, marking the centennial of the foundational papers that established quantum mechanics as a discipline. The timing is not purely ceremonial. In 2025 and early 2026, the industry passed a threshold that researchers have been targeting for a decade: the point where adding more qubits to a system reduces the error rate rather than amplifying the noise. That transition — from the NISQ era of noisy, intermediate-scale quantum to the early fault-tolerant era — is the inflection point the field has been working toward since the first quantum error correction proposals in the 1990s.
+Quantum computing is easy to oversell. Here is what happened, and what did not.
 
-Understanding what that actually means, and what it does not, requires separating three distinct narratives that get conflated in most quantum coverage.
+## Proteins got bigger
 
-## What is actually real in 2026
+In March, Cleveland Clinic and IBM [modeled a small protein with 303 atoms](https://www.ibm.com/quantum/blog/cleveland-clinic-protein-qcsc) by splitting the work between a quantum computer and regular ones. In May, together with the Japanese institute RIKEN, they [reported one with 12,635 atoms](https://newsroom.ibm.com/2026-05-05-cleveland-clinic,-riken,-and-ibm-model-a-12,635-atom-protein-the-largest-known-to-be-simulated-with-quantum-computers).
 
-**Error correction is working.** IBM's 2025 demonstration that logical qubits can be maintained below the physical error threshold — the condition necessary for fault-tolerant computation — has been replicated and extended. Research papers on error correction more than tripled from 36 in 2024 to over 120 in 2025. D-Wave announced "scalable, on-chip cryogenic control for gate-model qubits" in early 2026, addressing one of the engineering bottlenecks that has limited qubit counts in superconducting systems. Google's Willow processor demonstrated that qubit array performance improves as the lattice scales from 3×3 to 7×7 — this is the "below threshold" property that makes fault-tolerant quantum computing possible in principle.
+The details matter. The team cuts the protein into pieces, and the quantum computer handles only the hardest ones. It is a partnership between two kinds of machine, not a quantum computer doing it all.
 
-**Quantum-classical hybrid is working for specific problems.** In March, Cleveland Clinic and IBM published the first quantum-classical hybrid workflow simulating the electronic structure of Trp-cage, a 303-atom miniprotein. The simulation ran on IBM Quantum Heron r2. This matters not because a quantum computer simulated a protein — classical computers can do that — but because it demonstrated a workflow where a quantum processor contributes to a simulation that is beyond what purely classical methods can do efficiently. Molecular simulation, drug discovery, and materials science are the most credible near-term application domains.
+Why care? Understanding how proteins behave is central to designing medicines. This is one of the more believable early uses.
 
-**Neutral atom platforms are scaling.** IEEE Spectrum's coverage of neutral atom quantum computing in 2026 describes a generation of systems that can reconfigure qubit connectivity in software, without the fixed-topology constraints of superconducting approaches. Companies like QuEra and Pasqal are building neutral atom systems with hundreds of qubits and programmable connectivity. This is relevant because many of the most valuable quantum algorithms require qubit connectivity patterns that fixed-topology hardware cannot efficiently support.
+## The error problem is easing
 
-## What is still not real
+Quantum computers make mistakes constantly. The usual fix is to combine many unreliable parts into one reliable one, but for years adding parts also added errors.
 
-**Quantum advantage for practical commercial problems.** The demonstrations that have claimed quantum advantage — including Google's Sycamore result from 2019 and Willow in 2024 — involve problems that are specifically designed to be hard for classical computers and easy for quantum hardware. Running a random circuit sampling benchmark faster than a classical supercomputer is a proof-of-principle. It is not a commercial application. No quantum computer has demonstrated advantage on a problem where the solution is economically valuable and where the quantum result cannot be replicated classically with sufficient engineering effort.
+In December 2024, Google said its [Willow chip](https://en.wikipedia.org/wiki/Willow_processor) had turned that around: as the group got bigger, errors went down. It is one of the most important results in the field, because large quantum computers are not possible without it.
 
-**A general-purpose quantum computer useful to businesses.** Every credible estimate of when fault-tolerant quantum computers will be capable of running Shor's algorithm (the canonical threat to current encryption) or Grover's search on problems of commercial scale requires qubit counts in the millions of physical qubits with error correction overhead. Current systems have hundreds to a few thousand physical qubits. The path from thousands to millions is well-defined in theory and remains an enormous engineering challenge in practice.
+## A different kind of machine
 
-## Why the UN Year matters despite the hype
+Some companies build quantum computers from individual atoms held in place by lasers. [IEEE Spectrum reported](https://spectrum.ieee.org/neutral-atom-quantum-computing) that Atom Computing and Microsoft plan a machine with 50 error-corrected qubits, due to be running by the start of 2027. IBM is aiming for a fully error-corrected computer in 2029.
 
-Quantum technology does not reduce to quantum computing. The UN designation encompasses quantum sensing, quantum communication, and quantum metrology — fields where practical advantages over classical systems already exist and are being commercially deployed.
+Those are targets, not results.
 
-Quantum sensors are already more sensitive than classical sensors for gravity measurement, magnetic field detection, and timing. Quantum key distribution — using quantum mechanics to distribute cryptographic keys that cannot be intercepted without detection — is deployed in live networks in several countries. Quantum clocks underpin GPS precision. These are not future applications. They are current deployments.
+## What still isn't here
 
-The framing of "quantum computing vs. the hype" misses the category of quantum technologies that are already commercially real. The more useful question for an investor or a strategist in 2026 is: which specific applications hit commercial viability over the next five years, and who owns the infrastructure to serve them?
+I have not found a public example of a quantum computer beating regular computers on a problem a typical business would pay to solve. Google has claimed a verifiable speed advantage on a physics calculation. That is a scientific milestone, not a product.
 
-## The honest position
-
-Fault-tolerant quantum computing is closer than it was in 2024. The threshold crossing is real. The molecular simulation results are real. The neutral atom scaling is real. None of this moves the timeline for general-purpose quantum computing closer than the late 2030s at the earliest, and the honest answer is that the exact timeline depends on engineering progress that is genuinely uncertain.
-
-What is not uncertain is that the field has entered a new phase. The research papers are compounding. The engineering challenges are better understood. The commercial pilots in quantum sensing and quantum-classical hybrid workflows are generating real data about where the advantages are and where the hype is. The UN designation is a recognition of a shift that has already happened. The next shift — from early fault-tolerant to broadly useful — is still ahead.
+If you work in drug discovery or materials, start learning now. If you handle data that must stay secret for decades, plan your move to quantum-safe encryption, because future machines could break some of today's codes. Everyone else can watch from a comfortable distance.

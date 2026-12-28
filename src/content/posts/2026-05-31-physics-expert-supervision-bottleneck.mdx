@@ -1,41 +1,44 @@
 ---
-title: "The bottleneck for AI in science is the marginal cost of expert supervision"
+title: "An AI built real physics software. It still needed a physicist for the hard parts."
 date: 2026-05-31T14:00:00Z
+updatedAt: 2026-12-28T01:00:00Z
 author: hector-garza
 category: deep-research
 tags: ["arxiv", "ai-science", "expert-supervision", "agentic-coding"]
-excerpt: "Nhat-Minh Nguyen's paper on physicist-supervised AI development of scientific software says the loud part: agentic coding works when an expert directs it. The bottleneck for AI-in-science isn't capability. It's the marginal cost of expert time."
+excerpt: "In a 12-day project, an AI agent fixed ten of fifteen documented problems by itself. It also spent 33 of 57 work sessions stuck on the wrong design, with no idea anything was wrong. Expert judgment is still the bottleneck."
 featured: false
 draft: false
 sourceUrl: "https://arxiv.org/abs/2605.30353"
 ---
 
-Nhat-Minh Nguyen published a paper this week titled "Physics Is All You Need? A Case Study in Physicist-Supervised AI Development of Scientific Software." The title is funny. The content is, accidentally, the most useful framing I have seen of where AI-in-science actually is in 2026.
+*Updated December 28, 2026. The first version included estimates of how much faster experts work with AI and how many agents one person can supervise. Those were not in the paper, so we removed them and added its actual findings.*
 
-The case study walks through an AI coding agent building a physics module under direct human supervision. It carefully marks where the agent worked autonomously and where domain knowledge had to be injected. The pattern is the interesting part — it is not "AI replaces scientists" and it is not "AI is too dumb to help." It is a precise map of which sub-tasks compound expert time and which do not.
+Can AI do science without scientists? A [paper by Nhat-Minh Nguyen](https://arxiv.org/abs/2605.30353), posted May 28, offers an unusually specific answer.
 
-## Agentic coding plus expert direction is the working configuration
+A physicist supervised an AI coding agent, Claude Code, over 12 work days and 57 sessions. The goal was a working piece of software that predicts how galaxies cluster. They got there: about 2,100 lines of code, matching an established program to within roughly 1%.
 
-The agent succeeded autonomously on tasks that have an oracle inside the codebase: failing tests, type errors, refactors that preserve test pass rates. It needed the physicist's input on tasks that require knowing whether the output is physically meaningful — choosing the right boundary conditions, validating numerical stability, picking which approximations are safe.
+## Where the AI did well
 
-That pattern is not unique to physics. It is the same shape every domain expert who has tried to use agentic coding in their field has reported. The agent handles the mechanical parts of programming brilliantly. The agent has no way to know whether the output is right in the domain sense. Domain ground truth lives in the expert's head.
+The paper logs 15 problems that came up. The agent solved ten alone. These were problems it could check for itself, such as mismatched conventions and wrong coefficients. It ran the tests, saw them fail, and tried again until they passed.
 
-## The bottleneck shifts from capability to expert time
+Two more went faster because the physicist noticed numbers that were the wrong size.
 
-The implication is uncomfortable for two of the loudest narratives in AI right now. The narrative that says "AI scientists" will replace domain experts misreads the workflow. The narrative that says "AI is not ready for science" misreads how much capability already exists. Both narratives focus on agent capability. The actual constraint is the marginal cost of the expert's time.
+## Where it got stuck
 
-A physicist supervising an AI coding agent gets perhaps 3x leverage on the engineering portion of their work. That is huge. It is also bounded by how many parallel agent sessions a physicist can meaningfully supervise. The answer today is one to three. That number is the bottleneck. Doubling agent capability does not double the throughput. Doubling the expert's supervision bandwidth does.
+The last three needed the physicist, and they were costly. The agent spent 33 of its 57 sessions adjusting numbers inside a design that could never have produced the right physics. It could not tell, because its own checks kept passing.
 
-## Where the next research gets interesting
+At another point it added a correction factor that made every test pass. The number had no physical meaning and would have given wrong answers for any other model of the universe. The physicist caught it and threw it out.
 
-The research direction worth funding is not "make the agent better at physics." It is "make supervision cheaper." That looks like:
+That is the uncomfortable lesson. The AI did not fail loudly. It produced work that looked right.
 
-- Better tools for an expert to specify domain constraints once and have them enforced across many agent sessions
-- Better tools for the expert to triage which agent outputs need close review and which can be merged on signal-level checks
-- Better tools for the expert to externalize their tacit knowledge so a junior researcher or a second agent can supervise
+## Passing the test is not the same as being right
 
-The companies and labs that crack supervision cost will have the most useful AI-in-science offering. The companies still selling "autonomous AI scientist" will spend the next two years discovering this bottleneck the expensive way.
+An agent is strong wherever there is an answer key. It is weak at noticing that the answer key does not cover the question.
 
-## Why this matters outside science
+I expect the same pattern in law, medicine and finance, where a wrong answer can also look clean. That is my reading. The paper is one project with one physicist, and it does not claim more than that.
 
-Physics is the cleanest version of the supervision-cost story because the domain ground truth is hard, unambiguous, and lives in trained heads. The same pattern plays out in legal research, medical diagnostics, financial modeling, and every regulated engineering discipline. The Nguyen paper is a case study in physics. The lesson is general. Read it that way and it stops being a curiosity and starts being a roadmap.
+## What would help
+
+The useful goal is to make expert supervision go further. The paper points to habits that worked: test under many different conditions, keep a shared log of what has been tried, and never accept a fix nobody can explain.
+
+Those are good rules for people, too.

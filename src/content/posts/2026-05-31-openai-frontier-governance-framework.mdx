@@ -1,35 +1,40 @@
 ---
-title: "OpenAI's Frontier Governance Framework describes the past, not the future"
+title: "OpenAI's governance framework is about following the law, not slowing down"
 date: 2026-05-31T10:00:00Z
+updatedAt: 2026-12-28T01:00:00Z
 author: hector-garza
 category: politics
 tags: ["openai", "governance", "safety", "ai-policy"]
-excerpt: "OpenAI's Frontier Governance Framework arrived four days after Opus 4.8 shipped and ten days after their own last capability release. The sequencing is the tell: every AI-lab governance framework I've read describes what already happened, not what comes next."
+excerpt: "OpenAI's Frontier Governance Framework maps its safety work to new rules in California and Europe. That is useful, but it is not a promise to hold anything back. For that, look at what labs do when a model worries them."
 featured: false
 draft: false
 sourceUrl: "https://openai.com/index/openai-frontier-governance-framework/"
 ---
 
-OpenAI published its Frontier Governance Framework this week. Reading it cold, you would think it is a forward-looking commitment: thresholds, evaluation gates, deployment pauses, third-party review. Reading it next to the company's release calendar tells a different story.
+*Updated December 28, 2026. The first version said this framework came out four days after Anthropic's Claude Opus 4.8. Both were published on May 28. It also said no major lab had held back a finished model. That was wrong: Anthropic had done so in April. We have rewritten the argument.*
 
-The framework was published four days after Anthropic shipped Claude Opus 4.8 and roughly ten days after OpenAI's own last frontier deployment. That is the pattern with every AI-lab governance document I have read going back two years. The framework follows the release. Never the other way around.
+On May 28, OpenAI published its [Frontier Governance Framework](https://openai.com/index/openai-frontier-governance-framework/). The name suggests a new set of brakes. It reads more like a map.
 
-## Governance frameworks are a lagging indicator
+The document lines up OpenAI's existing safety and security practices with two sets of rules: California's Transparency in Frontier AI Act and the European Union's code of practice for general-purpose AI. OpenAI says its earlier Preparedness Framework is still the foundation.
 
-A genuinely binding safety framework should produce a visible gap between capability and deployment — a model that finished training, then sat for weeks while evaluators ran the gates the framework describes. None of the major labs have shown that gap. Models ship within days of being announced.
+## What it covers
 
-What the frameworks actually do is formalize the implicit process that produced the most recent release. The labs run the model through internal red teaming, get a sign-off, and publish. The framework then describes that as a generalized policy. It is the model card, scaled up.
+It addresses the risks regulators ask about most: cyberattacks, chemical and biological weapons, harmful manipulation, and losing control of a system. It also covers reporting, security, responding to incidents and bringing in outside experts.
 
-This is not a hidden problem. The labs are not lying about what they do. The framework is honest about the evaluations and the thresholds. What it is not honest about is whether those thresholds are constraints — whether there is any plausible model capability that would actually trip them and cause a release to slip by a quarter. The empirical evidence says no.
+That has real value. Customers learn what evidence to expect with a new model. Regulators get something specific to hold the company to. And it shows that state and European law is already shaping how American AI companies document their work.
 
-## The right reading: a commitment to predictability, not restraint
+## What it doesn't settle
 
-If you stop expecting these frameworks to slow capability and start reading them as commitments to predictable evaluation, they become more useful. The framework tells regulators, partners, and enterprise customers what to expect at the next release. It does not tell them the release will be different from the last one.
+A framework tells you how a company says it will decide. It does not tell you what happens when the answer is expensive.
 
-That predictability has real value. Enterprise procurement teams need to know what evaluation evidence will accompany the next model. Insurance underwriters need a stable set of disclosures. Regulators get a target to negotiate against. None of that requires the framework to be a brake.
+There is a better test: has a lab built something and then not released it?
 
-## What I'd watch for
+One had, weeks earlier. On April 7, Anthropic disclosed a model called [Claude Mythos Preview](https://en.wikipedia.org/wiki/Claude_Mythos) and did not release it to the public, citing its ability to find software vulnerabilities. Selected organizations got access for security work. [Anthropic said](https://www.anthropic.com/news/claude-opus-4-8) models at that level need stronger safeguards before a general release. A safeguarded model from the same generation reached the public on June 9.
 
-The interesting governance frameworks, when they appear, will be the ones that ship before the next model — explicitly raising the bar for an unreleased capability. Until then, every framework, including this one, is a description of what just happened written in the future tense.
+You can read that generously or skeptically. A restricted launch is also good publicity. Either way, it left a visible gap between having a model and selling it.
 
-The thing to track is the gap. The day a frontier lab announces it has finished training a model and is holding it for thirty days of evaluation under a published framework, AI governance will have actually arrived. We are not there. This framework does not pretend to put us there, even if its phrasing invites the read.
+## The question to ask
+
+When the next framework arrives, from any lab, skip to one question: what would make you stop, and who gets to say so?
+
+Laws can require companies to publish their process. Whether that process ever costs them a launch is what we should be watching.
