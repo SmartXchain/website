@@ -4,7 +4,6 @@ import { sections } from '../lib/sections';
 
 const menuLinks = [
   ...sections.map((s) => ({ href: `/${s.slug}`, label: s.name })),
-  { href: '/archive', label: 'Archive' },
   { href: '/search', label: 'Search' },
   { href: '/newsletter', label: 'Newsletter' },
   { href: '/about', label: 'About' },
@@ -35,7 +34,6 @@ const menuLinks = [
           </a>
         ))
       }
-      <a href="/archive" class="transition-colors hover:text-frontier-bg">Archive</a>
       <a href="/search" class="transition-colors hover:text-frontier-bg">Search</a>
     </nav>
     <div class="hidden min-w-[8ch] text-frontier-nav-dim md:block" data-today></div>
