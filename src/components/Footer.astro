@@ -1,7 +1,6 @@
 ---
 import { sections } from '../lib/sections';
 import { SITE } from '../lib/site';
-import SubscribeBox from './SubscribeBox.astro';
 const year = new Date().getFullYear();
 ---
 
@@ -17,15 +16,6 @@ const year = new Date().getFullYear();
       <p class="mt-4 max-w-prose text-sm text-frontier-nav-dim">
         {SITE.description}
       </p>
-      <div class="mt-6">
-        <SubscribeBox compact />
-      </div>
-      <a
-        href="/newsletter"
-        class="mt-3 inline-block font-mono text-xs uppercase tracking-ui text-frontier-nav-dim hover:text-frontier-bg"
-      >
-        → More about The Chain Letter
-      </a>
     </div>
     <div>
       <h4 class="kicker mb-4 text-frontier-bg">Sections</h4>
