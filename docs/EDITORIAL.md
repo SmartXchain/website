@@ -81,8 +81,6 @@ Headings: use `##` for main sections, `###` for subsections. Don't use `#` — t
 
 <Figure src="./chart.png" caption="Daily intent-DEX volume, 12W trailing." />
 
-<Ticker symbols={["BTC","ETH","NVDA"]} />
-
 <Chart type="bar" data={[{x:"W1",y:30},{x:"W2",y:42}]} />
 ```
 
