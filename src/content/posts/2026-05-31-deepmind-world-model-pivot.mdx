@@ -1,37 +1,38 @@
 ---
-title: "DeepMind's May 17 stack reads as a pivot to simulated worlds"
+title: "Google is teaching AI to imagine places. Robots could be the reason."
 date: 2026-05-31T12:00:00Z
+updatedAt: 2026-12-28T01:00:00Z
 author: hector-garza
 category: ai
-tags: ["deepmind", "world-models", "gemini", "project-genie", "embodied-ai"]
-excerpt: "On May 17, DeepMind announced Project Genie + Street View, Gemini Omni, and Antigravity 2.0 in a single day. The portfolio reads as a coordinated push toward simulated worlds as the substrate for the next phase — announcement-heavy, product-light, but directionally clear."
+tags: ["google", "deepmind", "world-models", "project-genie", "robotics"]
+excerpt: "Google's Project Genie can now build explorable worlds based on Street View. It looks like a toy. Google says worlds like these could also give AI agents and robots a place to practice."
 featured: false
 draft: true
 sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie-expands/"
 ---
 
-DeepMind shipped three announcements on May 17: Project Genie expanded to consume Street View imagery for generative world simulation, Gemini Omni introduced a new multimodal model, and Antigravity 2.0 updated the physics-reasoning line. Two weeks later, the blog feed has been quiet. Read together, the May 17 stack is not three discrete updates. It is one coordinated message: DeepMind is betting that simulated worlds are the substrate for what AI does next.
+On May 19, Google [connected Project Genie to Street View](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie-expands/). Genie creates virtual worlds you can move through. Now those worlds can start from real places in the United States.
 
-That bet looks different from the bets the other frontier labs are making, and it explains a lot about why DeepMind feels off-tempo with the rest of the market.
+It is an experiment, open to adult subscribers of Google's top AI plan. It would be easy to file under fun demos. I think it deserves a closer look.
 
-## The DeepMind portfolio is converging on world modeling
+## Why build pretend worlds?
 
-Project Genie generates explorable 3D worlds from images. Antigravity does physics reasoning, including grounded simulation of dynamics. Gemini Omni is multimodal across the inputs you would feed into either system — vision, audio, language. Stacked together, they describe a pipeline: ingest the real world through Street View and other sources, simulate it, reason about it physically, act on it through language.
+A chatbot can learn from text. A robot has to learn what happens when it turns a corner or bumps a chair. Practicing in the real world is slow, expensive and sometimes dangerous.
 
-That pipeline points at embodied AI and robotics, scientific simulation, and synthetic-environment training for agents. It does not point at chat. It does not point at coding agents. It does not point at the workloads OpenAI and Anthropic are competing for.
+A realistic simulated world offers another way. Google says its Genie models let AI agents learn and reason in virtual settings, and that they have helped Waymo simulate roads for its self-driving cars. It says the Street View link could give agents or robots an environment to navigate.
 
-## The cost: looking off-tempo
+## Where it fits
 
-The market is currently rewarding labs that ship product-shaped releases on weekly cadence. Anthropic shipped Opus 4.8 last week and raised $65B. OpenAI shipped a governance framework and a new Codex flow. Both feel like they are operating at deployment cadence — frequent, customer-facing, immediately usable.
+On the same day, Google announced [Gemini Omni](https://techcrunch.com/2026/05/19/googles-gemini-omni-turns-images-audio-and-text-into-video-and-thats-just-the-start/), a family of models that turns text, images and audio into video. Google has [described Omni](https://decrypt.co/368393) as bringing Gemini together with its media models, Genie included.
 
-DeepMind's May 17 stack is research-shaped. Project Genie is a generative-world preview, not a product. Antigravity 2.0 is a capability update, not a release. Gemini Omni is a model announcement, but the consumer surface for it is still Google's, not DeepMind's. To anyone reading the AI news cycle, this looks like DeepMind being slow. The flat May 18 to May 31 stretch on the blog reinforces it.
+So the same company is working on AI that talks, AI that makes video, and AI that simulates places. Those skills feed each other. To make a convincing video or a usable world, a model has to capture something about how objects move.
 
-I do not think it is slowness. I think it is a different theory of what matters.
+## Reasons for doubt
 
-## The bet underneath
+Looking right is not the same as being right. A simulated street can appear perfect while getting the friction of wet pavement wrong, and a robot trained there would learn the wrong lesson.
 
-The world-modeling thesis is that the bottleneck for agents and embodied systems is not language understanding — it is grounded, physical, persistent context. You cannot build a useful house robot or a meaningful scientific-research agent on chat-shaped reasoning. You need world models that simulate, predict, and update.
+Google calls Genie a research prototype. It has not shown that robots trained in these worlds do better in real ones, at least not in this announcement.
 
-If that thesis is right, DeepMind's portfolio compounds on a longer timescale than the coding-agent race. Project Genie plus Antigravity becomes the training environment for the next generation of agents. Gemini Omni becomes the interface. The other labs will need to either build comparable substrates or license access to DeepMind's.
+## What to watch
 
-If the thesis is wrong, DeepMind spends two more years looking off-tempo while Anthropic and OpenAI capture the enterprise revenue and the talent. The May 17 announcements are the moment to start watching whether the world-modeling substrate moves from research output to product input.
+Look for one result: a robot that practices in a generated world, then performs better in a real building. If Google shows that, this will look less like a toy and more like a training ground.

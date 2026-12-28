@@ -1,0 +1,51 @@
+---
+title: "Stanford built an AI that outlines before it writes. Is it the next big thing?"
+date: 2026-12-28T01:00:00Z
+author: hector-garza
+category: deep-research
+tags: ["ncm", "stanford", "language-models", "research", "diffusion-models"]
+excerpt: "Most chatbots write one small piece at a time. A Stanford method called Next-Concept Modeling drafts the big idea first, then fills in the detail. It is 10 to 31 times faster than similar-sized rivals of one type, but it has only been tested small."
+featured: false
+draft: false
+sourceUrl: "https://hazyresearch.stanford.edu/blog/2026-10-12-ncm"
+---
+
+Ask most chatbots a question and they answer the way you might text: one small piece after another, left to right, with no written plan for where the sentence ends.
+
+Researchers at Stanford think there may be a better way. Their method, [Next-Concept Modeling](https://hazyresearch.stanford.edu/blog/2026-10-12-ncm), or NCM, starts with a rough version of the whole passage and then sharpens it.
+
+## Sketch first, details later
+
+Think of an artist who blocks in the whole figure before drawing the eyes.
+
+NCM begins with a few codes that capture the broad idea. Each following step adds a finer layer of detail, and everything in a layer is produced at once. After the last layer, the codes become words.
+
+That is why it can be quick. Today's chatbots need a step for every piece of text. NCM needs a small, fixed number of steps.
+
+## What the tests showed
+
+NCM's main rivals are diffusion language models. They also work on a whole passage at once, but clean it up over many rounds. Against the strongest of those at a similar size, [the paper reports](https://arxiv.org/abs/2610.14162):
+
+- **News-style sentences:** better quality, 21 times faster
+- **Web text:** competitive quality, 10 times faster
+- **Summaries:** matching quality, 31 times faster
+
+It also needed four to five times less training text on the first two. And it beat both diffusion models and ordinary one-piece-at-a-time models on Sudoku, where planning ahead pays off.
+
+## Now the catch
+
+Those speed figures do not compare NCM with ChatGPT, Claude or Gemini, and the authors do not claim it beats them.
+
+The main experiments used models with about 100 million parameters, the adjustable settings that store what a model learns. The largest test reached 725 million. Leading commercial systems are widely believed to be far larger. Plenty of ideas shine when small and fade when scaled up.
+
+The authors list other limits. The number of steps is fixed, so a short reply takes as much work as a long one. And the text sometimes shows glitches where one level of detail hands off to the next.
+
+## So, is it the next big thing?
+
+It is too early to say, but the idea is worth your attention for two reasons.
+
+The first is cost. Running AI takes a lot of computing power and electricity. A method that needs far fewer steps could ease both, if it holds up at full size. Nobody has shown that yet.
+
+The second is planning. Writing one piece at a time makes it hard to go back and fix an early mistake. Starting with the big picture is closer to how people tackle an essay, or a puzzle.
+
+What I'm watching for is simple: someone training a much larger NCM and testing it against a good ordinary model on everyday tasks. The researchers have [shared their code](https://github.com/HazyResearch/ncm), so others can try.
