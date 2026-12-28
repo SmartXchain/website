@@ -1,7 +1,7 @@
 ---
 import type { Post } from '../lib/posts';
 import { getSection } from '../lib/sections';
-import { timeSince } from '../lib/posts';
+import { formatShortDate } from '../lib/posts';
 
 interface Props {
   items: Post[];
@@ -24,7 +24,7 @@ const { items } = Astro.props;
               <p class="ui-text mt-1">
                 <span style={`color:${section.accentHex}`}>{section.name.toUpperCase()}</span>
                 {' · '}
-                {timeSince(p.data.date)}
+                {formatShortDate(p.data.date)}
               </p>
             </a>
           </li>

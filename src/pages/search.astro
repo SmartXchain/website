@@ -50,6 +50,7 @@ import Base from '../layouts/Base.astro';
 
     let pf: { search: (q: string) => Promise<{ results: PagefindResult[] }>; options: (o: object) => Promise<void> } | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    let latest = 0; // ignore responses to anything but the newest query
 
     const loadPagefind = async () => {
       if (pf) return pf;
@@ -68,7 +69,11 @@ import Base from '../layouts/Base.astro';
     const escape = (s: string) =>
       s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-    const render = async (resultSet: { results: PagefindResult[] } | null, query: string) => {
+    const render = async (
+      resultSet: { results: PagefindResult[] } | null,
+      query: string,
+      id: number,
+    ) => {
       results.innerHTML = '';
       if (!resultSet || resultSet.results.length === 0) {
         state.textContent = `// no results for "${query}"`;
@@ -76,12 +81,13 @@ import Base from '../layouts/Base.astro';
       }
       const top = resultSet.results.slice(0, 20);
       const data = await Promise.all(top.map((r) => r.data()));
+      if (id !== latest) return;
       const total = resultSet.results.length;
       state.textContent = `// ${total} result${total === 1 ? '' : 's'} for "${query}"`;
       const frag = document.createDocumentFragment();
       for (const d of data) {
         const a = document.createElement('a');
-        a.href = d.url;
+        a.href = d.url.replace(/(.)\/$/, '$1');
         a.className =
           'block border-b border-frontier-border py-5 transition-colors hover:bg-frontier-surface';
         const cat = d.meta?.category ?? '';
@@ -97,6 +103,7 @@ import Base from '../layouts/Base.astro';
     };
 
     const doSearch = async (q: string) => {
+      const id = ++latest;
       const trimmed = q.trim();
       if (!trimmed) {
         results.innerHTML = '';
@@ -108,10 +115,12 @@ import Base from '../layouts/Base.astro';
         return;
       }
       const inst = await loadPagefind();
-      if (!inst) return;
+      if (!inst || id !== latest) return;
       state.textContent = '// searching…';
       const r = await inst.search(trimmed);
-      await render(r, trimmed);
+      if (id !== latest) return;
+      await render(r, trimmed, id);
+      if (id !== latest) return;
       const sp = new URLSearchParams(window.location.search);
       sp.set('q', trimmed);
       window.history.replaceState({}, '', `?${sp.toString()}`);
@@ -132,6 +141,5 @@ import Base from '../layouts/Base.astro';
     }
   };
 
-  init();
   document.addEventListener('astro:page-load', init);
 </script>

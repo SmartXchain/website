@@ -26,15 +26,3 @@ export function formatShortDate(date: Date): string {
   const iso = date.toISOString();
   return `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
 }
-
-export function timeSince(date: Date, now: Date = new Date()): string {
-  const seconds = Math.floor((now.valueOf() - date.valueOf()) / 1000);
-  if (seconds < 60) return 'just now';
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  const days = Math.floor(hours / 24);
-  if (days < 7) return `${days}d`;
-  return formatShortDate(date);
-}

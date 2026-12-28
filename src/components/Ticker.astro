@@ -32,8 +32,8 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
 
 <script>
   interface PriceRow {
-    usd: number;
-    usd_24h_change: number;
+    usd?: number | null;
+    usd_24h_change?: number | null;
   }
   type PriceMap = Record<string, PriceRow>;
   interface CacheEnvelope {
@@ -41,13 +41,14 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
     data: PriceMap;
   }
 
-  const CACHE_KEY = 'sxc:ticker:v1';
-  const CACHE_TTL_MS = 60_000;
+  const CACHE_PREFIX = 'sxc:ticker:v2:';
+  // Slightly under REFRESH_MS so each scheduled refresh finds the cache expired.
+  const CACHE_TTL_MS = 55_000;
   const REFRESH_MS = 60_000;
 
-  const readCache = (): PriceMap | null => {
+  const readCache = (key: string): PriceMap | null => {
     try {
-      const raw = sessionStorage.getItem(CACHE_KEY);
+      const raw = sessionStorage.getItem(CACHE_PREFIX + key);
       if (!raw) return null;
       const parsed = JSON.parse(raw) as CacheEnvelope;
       if (!parsed.ts || Date.now() - parsed.ts > CACHE_TTL_MS) return null;
@@ -57,10 +58,10 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
     }
   };
 
-  const writeCache = (data: PriceMap) => {
+  const writeCache = (key: string, data: PriceMap) => {
     try {
       sessionStorage.setItem(
-        CACHE_KEY,
+        CACHE_PREFIX + key,
         JSON.stringify({ ts: Date.now(), data } satisfies CacheEnvelope),
       );
     } catch {
@@ -68,15 +69,16 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
     }
   };
 
-  const fmtPrice = (n: number): string => {
+  const fmtPrice = (n?: number | null): string => {
+    if (typeof n !== 'number') return '—';
     if (n >= 10_000) return `$${Math.round(n).toLocaleString()}`;
     if (n >= 1000) return `$${n.toFixed(0)}`;
     if (n >= 1) return `$${n.toFixed(2)}`;
     return `$${n.toFixed(4)}`;
   };
 
-  const fmtChange = (c: number): string =>
-    `${c >= 0 ? '+' : ''}${c.toFixed(1)}%`;
+  const fmtChange = (c?: number | null): string =>
+    typeof c === 'number' ? `${c >= 0 ? '+' : ''}${c.toFixed(1)}%` : '—';
 
   const render = (root: HTMLElement, data: PriceMap) => {
     const items = root.querySelectorAll<HTMLElement>('[data-symbol]');
@@ -95,9 +97,11 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
           'text-frontier-text-dim',
         );
         changeEl.classList.add(
-          d.usd_24h_change >= 0
-            ? 'text-frontier-signal'
-            : 'text-frontier-danger',
+          typeof d.usd_24h_change !== 'number'
+            ? 'text-frontier-text-dim'
+            : d.usd_24h_change >= 0
+              ? 'text-frontier-signal'
+              : 'text-frontier-danger',
         );
       }
     });
@@ -123,12 +127,16 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
       .map((el) => el.dataset.symbol)
       .filter((id): id is string => !!id);
 
-    const cached = readCache();
-    if (cached) render(root, cached);
+    const key = ids.join(',');
+    const cached = readCache(key);
+    if (cached) {
+      render(root, cached);
+      return;
+    }
 
     const fresh = await fetchPrices(ids);
     if (fresh) {
-      writeCache(fresh);
+      writeCache(key, fresh);
       render(root, fresh);
     }
   };
@@ -141,11 +149,13 @@ const items = symbols ? all.filter((i) => symbols.includes(i.symbol)) : all;
       const existing = timers.get(root);
       if (existing) clearInterval(existing);
       update(root);
-      const t = setInterval(() => update(root), REFRESH_MS);
+      const t = setInterval(() => {
+        if (root.isConnected) update(root);
+        else clearInterval(t);
+      }, REFRESH_MS);
       timers.set(root, t);
     });
   };
 
-  wire();
   document.addEventListener('astro:page-load', wire);
 </script>

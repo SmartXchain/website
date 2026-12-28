@@ -12,6 +12,9 @@
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": "dist"
+    "directory": "dist",
+    // Matches trailingSlash: "never" in astro.config.mjs, so canonical and
+    // sitemap URLs load directly instead of redirecting.
+    "html_handling": "drop-trailing-slash"
   }
 }

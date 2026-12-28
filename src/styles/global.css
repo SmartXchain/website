@@ -18,6 +18,9 @@
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-frontier-signal;
   }
+  .on-dark :focus-visible {
+    @apply outline-frontier-bg;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -117,18 +120,25 @@
 }
 
 /* ── Rotating hero ────────────────────────────────────────────────── */
+/* Slides share one grid cell, so the hero keeps the tallest slide's height
+   and the page below does not move. visibility keeps hidden slides out of the
+   tab order and away from screen readers. */
+.hero-rotate-wrap {
+  display: grid;
+}
 .hero-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
   opacity: 0;
-  transition: opacity 600ms ease;
-  pointer-events: none;
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
+  visibility: hidden;
+  transition:
+    opacity 600ms ease,
+    visibility 0s 600ms;
 }
 .hero-slide.active {
   opacity: 1;
-  pointer-events: auto;
-  position: relative;
+  visibility: visible;
+  transition: opacity 600ms ease;
 }
 @keyframes hero-tick {
   from { width: 0 }
@@ -137,9 +147,11 @@
 .hero-slide.active .hero-progress {
   animation: hero-tick 10s linear forwards;
 }
-.hero-rotate-wrap:hover .hero-progress {
+.hero-rotate-wrap:hover .hero-progress,
+.hero-rotate-wrap:focus-within .hero-progress {
   animation-play-state: paused;
 }
-.hero-rotate-wrap:hover .hero-slide.active .hero-pause-badge {
+.hero-rotate-wrap:hover .hero-slide.active .hero-pause-badge,
+.hero-rotate-wrap:focus-within .hero-slide.active .hero-pause-badge {
   display: block;
 }

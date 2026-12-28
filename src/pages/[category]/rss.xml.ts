@@ -24,6 +24,7 @@ export async function GET(context: APIContext) {
     title: `${SITE.name} — ${section.name}`,
     description: section.blurb,
     site: context.site ?? SITE.url,
+    trailingSlash: false,
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,
