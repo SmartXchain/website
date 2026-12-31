@@ -1,0 +1,376 @@
+---
+import states from '../../data/us-states.json';
+import { laws, topics, type Topic } from '../../data/ai-laws-2027';
+
+const withLaws = states.filter((s) => laws[s.code]);
+const count = (code: string) => laws[code]?.laws.length ?? 0;
+const plural = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
+const level = (n: number) => (n === 0 ? 0 : n === 1 ? 1 : n < 4 ? 2 : 3);
+const topicsOf = (code: string) =>
+  [...new Set(laws[code]?.laws.map((l) => l.topic) ?? [])].join(' ');
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+// Too small for a label inside the shape; the buttons below cover them.
+const noLabel = new Set(['CT', 'RI', 'NJ', 'VT']);
+const topicKeys = Object.keys(topics) as Topic[];
+---
+
+<div class="law-map not-prose" data-law-map>
+  <div class="lm-filters" role="group" aria-label="Filter by topic">
+    <button type="button" data-topic="" aria-pressed="true">All</button>
+    {
+      topicKeys.map((t) => (
+        <button type="button" data-topic={t} aria-pressed="false">
+          {topics[t]}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="lm-grid">
+    <div class="lm-left">
+      <svg
+        viewBox="0 0 975 610"
+        role="group"
+        aria-label="Map of the United States. Choose a state to see its 2027 AI laws."
+      >
+        {
+          states.map((s) => (
+            <path
+              d={s.d}
+              class={`lm-state lv${level(count(s.code))}`}
+              data-state={s.code}
+              data-name={s.name}
+              data-topics={topicsOf(s.code)}
+              role={count(s.code) ? 'button' : undefined}
+              tabindex={count(s.code) ? 0 : undefined}
+              aria-label={count(s.code) ? `${s.name}, ${plural(count(s.code))}` : undefined}
+              aria-hidden={count(s.code) ? undefined : 'true'}
+            >
+              <title>{`${s.name}: ${count(s.code) ? plural(count(s.code)) : 'none on our list'}`}</title>
+            </path>
+          ))
+        }
+        {
+          withLaws
+            .filter((s) => !noLabel.has(s.code))
+            .map((s) => (
+              <text
+                x={s.x}
+                y={s.y}
+                class={`lm-label lv${level(count(s.code))}`}
+                data-label={s.code}
+                aria-hidden="true"
+              >
+                {s.code}
+              </text>
+            ))
+        }
+      </svg>
+      <div class="lm-legend" aria-hidden="true">
+        <span><i class="k0"></i>None listed</span>
+        <span><i class="k1"></i>1</span>
+        <span><i class="k2"></i>2–3</span>
+        <span><i class="k3"></i>4 or more</span>
+      </div>
+      <div class="lm-chips" role="group" aria-label="States with entries">
+        {
+          withLaws.map((s) => (
+            <button
+              type="button"
+              data-chip={s.code}
+              data-topics={topicsOf(s.code)}
+              aria-label={s.name}
+              aria-pressed="false"
+            >
+              {s.code}
+            </button>
+          ))
+        }
+        <button type="button" class="lm-random" data-random>Surprise me</button>
+      </div>
+    </div>
+
+    <div class="lm-panel" data-panel tabindex="-1" aria-live="polite">
+      <p class="lm-empty" data-empty hidden></p>
+      {
+        withLaws.map((s) => (
+          <section data-state-panel={s.code}>
+            <div class="lm-name">{s.name}</div>
+            <p class="lm-headline">{laws[s.code].headline}</p>
+            <ul>
+              {[...laws[s.code].laws]
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .map((l) => (
+                  <li data-law-topic={l.topic}>
+                    <div class="lm-meta">
+                      <span>{fmt(l.date)}</span> · <span>{topics[l.topic]}</span>
+                    </div>
+                    <div class="lm-title">{l.title}</div>
+                    <p>{l.what}</p>
+                    {l.note && <p class="lm-note">Heads up: {l.note}</p>}
+                    <a href={l.url} target="_blank" rel="noopener noreferrer">
+                      {l.bill} →
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .law-map {
+    margin: 2.5rem 0;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .law-map button {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    border: 1px solid theme('colors.frontier.border-strong');
+    padding: 0.4rem 0.65rem;
+    color: theme('colors.frontier.text');
+    transition: background-color 150ms, color 150ms, opacity 150ms;
+  }
+  .law-map button:hover {
+    border-color: theme('colors.frontier.accent');
+    color: theme('colors.frontier.accent');
+  }
+  .law-map button[aria-pressed='true'] {
+    background: theme('colors.frontier.accent');
+    border-color: theme('colors.frontier.accent');
+    color: theme('colors.frontier.bg');
+  }
+  .law-map button.dim {
+    opacity: 0.4;
+  }
+  .lm-filters,
+  .lm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .lm-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .lm-left {
+    min-width: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lm-state {
+    stroke: theme('colors.frontier.bg');
+    stroke-width: 1.2;
+    cursor: pointer;
+    transition: fill 200ms, opacity 200ms;
+  }
+  path.lv0, .k0 { fill: theme('colors.frontier.surface-deep'); background: theme('colors.frontier.surface-deep'); }
+  path.lv1, .k1 { fill: #c2b88f; background: #c2b88f; }
+  path.lv2, .k2 { fill: #a0966c; background: #a0966c; }
+  path.lv3, .k3 { fill: theme('colors.frontier.signal'); background: theme('colors.frontier.signal'); }
+  .lm-state:hover {
+    opacity: 0.8;
+  }
+  .lm-state.dim {
+    fill: theme('colors.frontier.surface-deep');
+  }
+  .lm-state.active {
+    fill: theme('colors.frontier.accent');
+    opacity: 1;
+  }
+  .lm-state:focus-visible {
+    outline: none;
+    stroke: theme('colors.frontier.text');
+    stroke-width: 3;
+  }
+  .lm-label {
+    font: 600 15px 'IBM Plex Mono', ui-monospace, monospace;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: theme('colors.frontier.text');
+    pointer-events: none;
+  }
+  .lm-label.lv3,
+  .lm-label.active {
+    fill: theme('colors.frontier.bg');
+  }
+  .lm-label.dim:not(.active) {
+    fill: theme('colors.frontier.text-dim');
+  }
+  .lm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.75rem 0 1rem;
+    font-size: 0.8rem;
+    color: theme('colors.frontier.text-dim');
+  }
+  .lm-legend i {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.1rem;
+  }
+  .lm-panel {
+    border: 1px solid theme('colors.frontier.border');
+    background: theme('colors.frontier.surface');
+    padding: 1.25rem 1.4rem;
+    scroll-margin-top: 5rem;
+  }
+  .lm-name {
+    font-family: Fraunces, ui-serif, Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .lm-headline {
+    margin-top: 0.35rem;
+    font-style: italic;
+    color: theme('colors.frontier.text-muted');
+  }
+  .law-map ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .law-map li {
+    margin: 0;
+    padding: 0.9rem 0;
+    border-top: 1px solid theme('colors.frontier.border');
+  }
+  .lm-meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: theme('colors.frontier.text-dim');
+  }
+  .lm-title {
+    margin: 0.15rem 0 0.2rem;
+    font-weight: 700;
+  }
+  .law-map li p {
+    font-size: 0.94rem;
+  }
+  .law-map li a {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+  }
+  .lm-note {
+    margin-top: 0.4rem;
+    padding-left: 0.7rem;
+    border-left: 2px solid theme('colors.frontier.warn');
+    color: theme('colors.frontier.warn');
+  }
+  @media (min-width: 1024px) {
+    /* Wider than the text column, still inside the page container. */
+    .law-map {
+      width: min(88vw, 1180px);
+    }
+    .lm-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    .lm-panel {
+      max-height: 38rem;
+      overflow-y: auto;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-law-map]').forEach((root) => {
+    const all = <T extends Element = HTMLElement>(q: string) => [
+      ...root.querySelectorAll<T>(q),
+    ];
+    const paths = all<SVGPathElement>('[data-state]');
+    const labels = all<SVGTextElement>('[data-label]');
+    const chips = all('[data-chip]');
+    const panels = all('[data-state-panel]');
+    const filters = all('[data-topic]');
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    let state = 'CA';
+    let topic = '';
+
+    const matches = (el: Element) =>
+      !topic || (el.getAttribute('data-topics') ?? '').split(' ').includes(topic);
+
+    const render = () => {
+      const hit = new Set(chips.filter(matches).map((c) => c.dataset.chip));
+      paths.forEach((p) => {
+        const code = p.dataset.state!;
+        p.classList.toggle('active', code === state);
+        p.classList.toggle('dim', !hit.has(code));
+      });
+      labels.forEach((l) => {
+        l.classList.toggle('active', l.dataset.label === state);
+        l.classList.toggle('dim', !hit.has(l.dataset.label));
+      });
+      chips.forEach((c) => {
+        c.setAttribute('aria-pressed', String(c.dataset.chip === state));
+        c.classList.toggle('dim', !hit.has(c.dataset.chip));
+      });
+      filters.forEach((f) =>
+        f.setAttribute('aria-pressed', String(f.dataset.topic === topic)),
+      );
+      panels.forEach((s) => {
+        s.hidden = s.dataset.statePanel !== state || !hit.has(state);
+        s.querySelectorAll<HTMLElement>('[data-law-topic]').forEach((li) => {
+          li.hidden = !!topic && li.dataset.lawTopic !== topic;
+        });
+      });
+      empty.hidden = hit.has(state);
+      const name = paths.find((p) => p.dataset.state === state)?.dataset.name;
+      empty.textContent = topic
+        ? `${name}: nothing on our list for this topic. Try a highlighted state.`
+        : `${name}: no 2027 AI law on our list. Older laws may still apply.`;
+      panel.scrollTop = 0;
+    };
+
+    const pick = (code: string) => {
+      state = code;
+      render();
+      // On phones the panel sits below the map, so bring it into view.
+      if (panel.getBoundingClientRect().top > window.innerHeight * 0.75) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    paths.forEach((p) => {
+      p.addEventListener('click', () => pick(p.dataset.state!));
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick(p.dataset.state!);
+        }
+      });
+    });
+    chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.chip!)));
+    filters.forEach((f) =>
+      f.addEventListener('click', () => {
+        topic = f.dataset.topic!;
+        render();
+      }),
+    );
+    root.querySelector('[data-random]')!.addEventListener('click', () => {
+      const pool = chips.filter((c) => matches(c) && c.dataset.chip !== state);
+      if (pool.length) pick(pool[Math.floor(Math.random() * pool.length)].dataset.chip!);
+    });
+    render();
+  });
+</script>
