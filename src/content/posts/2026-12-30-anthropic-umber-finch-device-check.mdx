@@ -1,0 +1,82 @@
+---
+title: "Umber Finch: the hidden device check Anthropic put in Claude Desktop"
+date: 2026-12-30T17:00:00Z
+author: hector-garza
+category: ai
+tags: ["anthropic", "claude", "privacy", "security", "fraud-prevention"]
+excerpt: "Anthropic tested an undisclosed device check on some Claude Desktop users. A developer found it, and the company shut it down. Here is what the code could do, what Anthropic says it collected, and what outsiders still can't verify."
+featured: false
+draft: false
+sourceUrl: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+---
+
+For nearly two weeks in December, Anthropic ran a hidden device check on some people using its Claude Desktop app. It was meant to catch fake accounts. Users learned about it because a developer took the app apart.
+
+The component is called Umber Finch. Anthropic has now [ended the test and removed the code](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), and says it is deleting the data. It also conceded that the code "was broader than the test required, and could have allowed for access to data that we did not collect."
+
+## How it was found
+
+On December 25, a developer who publishes as LiteLoaderCC was watching the network traffic of Claude Desktop on Windows. Shortly after sign-in, the app contacted an Anthropic server. The reply contained a list of 26 requested checks and a key.
+
+That key unlocked part of an encrypted file in the app, `umber-finch.bin`. Inside was a small program for profiling the computer. The developer [published the file, the key and the analysis](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md).
+
+Run offline on a Windows machine, the program made 153 system queries and built a report with 136 fields. Those numbers have traveled widely, often without the developer's own caveat: the run shows what the component *can ask*, not what Claude actually *reported* from anyone's computer.
+
+## What it could check
+
+A second team, the Paris cryptography firm Symbolic Software, [reverse engineered the recovered program](https://symbolic.software/blog/2026-12-29-umber-finch/). It traced 185 fields across Windows, macOS and Linux code paths. Between them, the two analyses describe checks for:
+
+- **Hardware identity**, including machine IDs and public keys from the TPM security chip.
+- **Security settings**, such as disk encryption and antivirus status.
+- **Running programs**, matched against a list that includes proxies, remote-desktop tools, account switchers and reverse-engineering tools such as Ghidra.
+- **Network setup**, including listening ports and changes to the hosts file.
+- **Input activity**, as a count of key presses and mouse events over five seconds.
+
+The last item needs care. Both analyses say the code counted events. It did not record which keys were pressed or where the pointer went. Neither describes it reading chats.
+
+## What Anthropic says it collected
+
+Anthropic's list is shorter. It says the details varied by device but included:
+
+- Device identifiers, hashed on the computer before being sent, with one exception: a public key the app created, which was hashed before storage
+- Processor, memory, graphics card and disk model
+- Operating system version, disk encryption and antivirus status
+- Connection type, including VPN or proxy use
+- Time zone, language and country
+- Whether the computer was accessed remotely, or managed by an employer or school
+- Whether certain tools were present, such as ones used to disguise a device
+
+The company says it did not read chats, documents or anything users typed. Its list does not mention the input counts, and does not say whether they were collected.
+
+The test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the app. Anthropic has not said how many people that is. Team, Enterprise and API accounts were excluded, as was Claude Code in the terminal. A personal account on a work computer could have been included.
+
+The phone apps are part of this too. Anthropic says its iOS and Android apps had code for a similar test. That is also off, and app updates will remove it.
+
+## Why it did this
+
+Anthropic says it saw a spike in fake accounts created in bulk and resold to people who had been banned or who live in regions it does not support.
+
+That is a real problem with a familiar solution. Fraud teams commonly fingerprint devices, because one machine running many accounts is a strong clue. Checks for proxies, virtual machines and remote access fit that purpose.
+
+But a purpose is not a disclosure. The program was encrypted, a server decided when it ran, and LiteLoaderCC found no personal switch to turn it off. Secrecy has a practical argument behind it, since fraudsters read documentation too. It also leaves honest users unable to know what is being checked, or to object.
+
+## Is it spyware?
+
+Some critics say yes, including Symbolic Software, which uses the word in its headline. Anthropic calls it a fraud prevention test.
+
+My view is that the label matters less than the facts. No public evidence shows it read conversations or stole files. It did gather identifying details about people's computers without clearly telling them, using code that could reach further than the job needed. That is a serious failure for an app people trust with their work, whatever you call it.
+
+## What nobody outside can confirm
+
+- **What was sent.** The published analyses show capability. Only Anthropic knows which fields it received, and from whom.
+- **What it was used for.** Anthropic's notice does not say whether any accounts were banned because of the test.
+- **Whether the data is gone.** Anthropic says it is deleting it, except where the law requires it to be kept. There is no outside audit.
+- **What comes next.** Anthropic promises to be "more transparent" when it runs similar tests. That leaves room for more of them.
+
+## What to do
+
+Update Claude Desktop. The code is gone from version 20.3155.2 on the default stable channel, 20.9373.0 on "latest" and 19.39161.8 on "staggered." LiteLoaderCC checked the 20.3155.2 packages for Mac and Windows and found no trace of the component.
+
+Most copies update themselves. Linux users, and anyone whose employer manages updates, may need to act. Finding the file on your computer does not prove the check ran, according to Anthropic.
+
+The larger fix is Anthropic's to make. Fighting fraud does not require publishing every detection rule. It does require telling people that a check exists, what kinds of data it takes and how long that data is kept. This time, users got those answers only after someone took the app apart.
