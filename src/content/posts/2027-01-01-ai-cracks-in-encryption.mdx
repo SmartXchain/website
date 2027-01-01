@@ -1,0 +1,75 @@
+---
+title: "AI found cracks in the math that protects the internet. Here's what to do."
+date: 2027-01-01T20:19:00Z
+author: hector-garza
+category: ai
+tags: ["encryption", "security", "nsa", "openai", "anthropic", "quantum"]
+excerpt: "The US government has named the encryption it wants replaced first, after AI labs found new weaknesses in it. They reportedly don't require a quantum computer. Officials say there is no immediate, widespread threat. Here is what changed, and what you should do."
+featured: false
+draft: false
+sourceUrl: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+---
+
+For years, the warning about encryption went like this: someday, a powerful quantum computer will break the codes that protect the internet. Get ready.
+
+The new warning is different. This time the trouble comes from AI, and it's about encryption we use today.
+
+On December 30, five US agencies, including the NSA, [named the types of encryption they want replaced first](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography). The reason they gave is "mathematical discoveries by US frontier SI labs." SI is short for super intelligence, the Trump administration's preferred term for AI.
+
+## What happened
+
+The first alarm came on December 2, when the government said AI companies had found a threat to some encryption. It didn't say which kinds.
+
+Days later, Anthropic and OpenAI said they had [separately found weaknesses](https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/) "in some of the cryptography that protects the internet" while testing unreleased AI models. They reported them to the government. The flaws are in the math itself, they said, and "have always existed." People familiar with the matter told The New York Times that an attack [would not need a quantum computer](https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report).
+
+Now we have the list. It comes in two groups:
+
+- **Fix immediately:** three older or less common types, known as DSA, outdated Diffie-Hellman groups and pairing-based cryptography. Most websites don't depend on these. Some older company networks and cryptocurrency systems do.
+- **Replace quickly:** common forms of elliptic curve cryptography, including one called P-256. This is the big one. It helps secure much of the web, and it is built into phones and laptops.
+
+Think of it as a recall notice for locks. Nobody has shown the public a broken lock. But the people who inspect them want this model off the doors.
+
+## How worried should you be?
+
+Less than the headlines suggest, and more than zero.
+
+Officials say there is no "active widespread threat," [according to CBS News](https://www.cbsnews.com/news/nsa-upgraded-encryption-ai-attacks/). They said attacks on the first group would take relatively little computing power, while attacks on elliptic curves would take much more. The two AI companies say their findings "aren't an immediate threat to the public."
+
+There is a slower danger, though. The NSA says adversaries are already collecting encrypted data so they can unlock it later. A stolen message that is unreadable today may not stay that way. That matters most for things that stay sensitive for years, such as medical records and government secrets.
+
+## What they won't tell us
+
+- **How bad it is.** The agencies haven't said how much weaker these codes are. Symbolic Software, a cryptography firm, [calls that "frustrating and unacceptable"](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/), because security teams can't tell a slow leak from a burst pipe.
+- **Whether anyone else knows.** Officials did not answer when asked if China or other adversaries have found the same flaws or used them.
+- **How the attack works.** The research hasn't been published. There is a good reason for that, since details could help attackers. It also means outside experts can't check the claims.
+
+So we are being asked to trust the government and two AI companies. The companies have an interest here too: the story shows off how powerful their unreleased models are. That doesn't make it wrong. But the government moving up its own deadlines is a strong sign that it takes this seriously.
+
+## The fix already exists
+
+The replacement is called post-quantum cryptography. It was designed to survive quantum computers, and it relies on different math. NIST, the US standards agency, says it has looked at the recent research and [remains confident in its new standards](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition).
+
+One wrinkle: Anthropic also published a separate paper describing a theoretical weakness in some of the *new* encryption. Experts said it [poses no practical threat to systems in use today](https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report), and the government is sticking with its plan. Still, no lock comes with a lifetime guarantee.
+
+What changed is the schedule:
+
+- **Now:** P-256 and similar curves are "deprecated." They are still allowed, but carry some risk.
+- **After December 31, 2027:** they are no longer approved for new use.
+- **After December 31, 2028:** RSA, another widely used type, and stronger elliptic curves become deprecated.
+- **After December 31, 2032:** the older approach is due to be disallowed in general.
+
+These are NIST's rules for approved cryptography, not a law for every website. But browsers are pushing too. From March 15, Chrome and Firefox [will stop trusting certificate authorities that use P-256 keys](https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027). Those are the organizations that vouch for websites. Sites that don't prepare could greet visitors with a warning page.
+
+## What to do
+
+**If you're a regular person,** keep your phone, computer and browser updated. That is how the new encryption reaches you. Replace old devices, such as routers, that no longer get updates. Changing your passwords won't fix this problem, so ignore anyone who says it will, especially if they send you a link.
+
+**If you run a small business,** ask your website host, VPN provider and payment company one question: "What is your plan for moving to post-quantum encryption?" If they have no answer, ask again in a month. Then start shopping.
+
+**If you own cryptocurrency,** pay attention, but don't panic. Bitcoin [wasn't named](https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072), but the curve it uses fits the description of the second group. No public evidence shows it has been broken. Be suspicious of anyone urging you to move your coins to a "safe" wallet today.
+
+## The bigger picture
+
+AI is now good enough at math to make a government change its locks faster. This probably won't be the last time.
+
+It is also, so far, a decent example of things going right. The labs found a flaw, told the government, and the fix was already on the shelf. The hard part is the boring part: getting millions of systems updated before someone less friendly finds the same crack.
