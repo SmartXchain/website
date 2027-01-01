@@ -6,6 +6,8 @@ import { formatStamp, readTime, sortByDateDesc } from '../../lib/posts';
 import Callout from '../../components/mdx/Callout.astro';
 import Quote from '../../components/mdx/Quote.astro';
 import Figure from '../../components/mdx/Figure.astro';
+import Pull from '../../components/mdx/Pull.astro';
+import FeatureHeader from '../../components/FeatureHeader.astro';
 import PostCard from '../../components/PostCard.astro';
 
 export const prerender = true;
@@ -43,7 +45,9 @@ const related = allPosts
   .slice(0, 3);
 
 const { Content } = await post.render();
-const components = { Callout, Quote, Figure };
+const components = { Callout, Quote, Figure, Pull };
+// Stories with a picture get the newspaper layout.
+const feature = Boolean(post.data.hero);
 
 const canonical = new URL(`/posts/${post.slug}`, Astro.site).href;
 const articleJsonLd = {
@@ -81,10 +85,14 @@ const articleJsonLd = {
   }}
 >
   <article
-    class="container-wide py-16"
+    class:list={['container-wide', feature ? 'pb-16 pt-6' : 'py-16']}
     data-pagefind-body
     data-pagefind-meta={`category:${section.name}`}
   >
+    {feature ? (
+      <FeatureHeader post={post} author={author} section={section} mins={mins} />
+    ) : (
+      <>
     <a
       href={`/${post.data.category}`}
       class="font-mono text-xs uppercase tracking-kicker transition-opacity hover:opacity-80"
@@ -118,20 +126,10 @@ const articleJsonLd = {
         )}
       </div>
     </header>
+      </>
+    )}
 
-    {
-      post.data.hero && (
-        <img
-          src={post.data.hero.src}
-          width={post.data.hero.width}
-          height={post.data.hero.height}
-          alt={post.data.heroAlt ?? ''}
-          class="mt-10 h-auto w-full border border-frontier-border"
-        />
-      )
-    }
-
-    <div class="prose-frontier mt-10">
+    <div class:list={['prose-frontier', feature ? 'newsprint' : 'mt-10']}>
       <Content components={components} />
     </div>
 
