@@ -46,7 +46,7 @@ for path in glob.glob('src/content/posts/*.mdx'):
 - Use the `story-design` skill for every picture and story layout (kept in `blender-engine/skills/story-design`).
 - If no, publish without one.
 - Put the approved `.webp` in `src/content/posts/images/<story-slug>.webp`, then set `hero: ./images/<story-slug>.webp` and `heroAlt` (copy `alt` from the recipe).
-- A story with a `hero` gets the newspaper layout (`src/components/FeatureHeader.astro`, `.newsprint` in `global.css`). Add one `<Pull>…</Pull>` line to the post, using words that already appear in the text.
+- A story with a `hero` gets the newspaper layout (`src/components/FeatureHeader.astro`, `.newsprint` in `global.css`). Add one `<Pull image={…} alt="…">…</Pull>` to the post: a line that already appears in the text, in curly quote marks, with a small second picture drawn from that line (saved as `images/<story-slug>-pull.webp`, 1200 x 900).
 - Only finished pictures go in this repo. Recipes, scripts and Blender files stay in `blender-engine`.
 
 ## Deployment
