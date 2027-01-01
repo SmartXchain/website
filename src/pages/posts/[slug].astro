@@ -123,8 +123,10 @@ const articleJsonLd = {
       post.data.hero && (
         <img
           src={post.data.hero.src}
+          width={post.data.hero.width}
+          height={post.data.hero.height}
           alt={post.data.heroAlt ?? ''}
-          class="mt-10 w-full border border-frontier-border"
+          class="mt-10 h-auto w-full border border-frontier-border"
         />
       )
     }
