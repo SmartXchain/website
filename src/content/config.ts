@@ -16,6 +16,16 @@ const posts = defineCollection({
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),
       sourceUrl: z.string().url().optional(),
+      // Private editorial note; not shown on the site.
+      // dated = check again on `by`; watch = wait for the event in `why`.
+      followUp: z
+        .object({
+          status: z.enum(['dated', 'watch', 'none']),
+          by: z.coerce.date().optional(),
+          why: z.string(),
+        })
+        .refine((f) => f.status !== 'dated' || f.by, 'dated follow-ups need `by`')
+        .optional(),
     }),
 });
 
