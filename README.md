@@ -57,6 +57,20 @@ featured: false
 ---
 ```
 
+## Changing pictures or page design
+
+Pictures are made in a separate private project, `blender-engine`. Pages are designed here.
+
+| I want to... | Go to | File |
+|---|---|---|
+| Improve the page layout (columns, headline, spacing) | this project | `src/styles/global.css`, under "Newspaper layout" |
+| Change the top of a story page | this project | `src/components/FeatureHeader.astro` |
+| Change the callout with its small picture | this project | `src/components/mdx/Pull.astro` |
+| Refine the picture style, or change a picture | `blender-engine` | see its README |
+| Have a lesson or design rule remembered | `blender-engine` | `skills/story-design/SKILL.md` |
+
+In short: pages here, pictures in `blender-engine`, lessons in `SKILL.md`.
+
 ## Deploys
 
 | Branch | URL |
