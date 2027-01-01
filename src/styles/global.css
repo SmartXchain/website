@@ -259,7 +259,40 @@
   text-wrap: balance;
 }
 
-/* Headings, pull quotes and the map cross every column. That restarts the
+.newsprint .pull-pair {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.newsprint .pull img {
+  display: block;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: auto;
+}
+
+.newsprint table {
+  margin: 1.5rem 0;
+  width: 100%;
+  border-collapse: collapse;
+  hyphens: none;
+}
+.newsprint th,
+.newsprint td {
+  border-bottom: 1px solid theme('colors.frontier.border');
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.newsprint th {
+  border-bottom-color: theme('colors.frontier.text');
+}
+.newsprint table + * {
+  margin-top: 0;
+}
+
+/* Headings, pull quotes, tables and the map cross every column. That restarts the
    columns below them, so no one has to scroll back up to keep reading. */
 @media (min-width: 768px) {
   .newsprint {
@@ -269,8 +302,13 @@
     orphans: 3;
     widows: 3;
   }
+  .newsprint .pull-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
   .newsprint h2,
   .newsprint .pull,
+  .newsprint table,
   .newsprint [data-law-map] {
     column-span: all;
   }
@@ -288,5 +326,12 @@
   .newsprint {
     columns: 3;
     column-gap: 2.5rem;
+  }
+  .newsprint .pull-pair {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .newsprint .pull-pair p {
+    grid-column: span 2;
   }
 }
