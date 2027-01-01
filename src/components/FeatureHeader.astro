@@ -1,0 +1,46 @@
+---
+// Newspaper-style opening for stories that have a picture.
+import type { CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/sections';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  author: CollectionEntry<'authors'>;
+  section: Section;
+  mins: number;
+}
+const { post, author, section, mins } = Astro.props;
+const { title, excerpt, date, updatedAt, hero, heroAlt, sourceUrl } = post.data;
+const curly = (s: string) => s.replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’');
+const day = (d: Date) =>
+  d.toLocaleDateString('en-US', {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  });
+---
+
+<header class="feature-head">
+  <div class="folio">
+    <a href={`/${post.data.category}`}>{section.name}</a>
+    <span>{day(date)}</span>
+    <span class="folio-time">{mins} min read</span>
+  </div>
+
+  <h1>{curly(title)}</h1>
+
+  <div class="feature-open">
+    <div class="feature-side">
+      <p class="deck">{curly(excerpt)}</p>
+      <p class="byline">
+        <span>By <a href={`/authors/${author.id}`}>{author.data.name}</a></span>
+        {updatedAt && <span>Updated {day(updatedAt)}</span>}
+        {sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Read the source</a>}
+      </p>
+    </div>
+    {hero && (
+      <figure>
+        <img src={hero.src} width={hero.width} height={hero.height} alt={heroAlt ?? ''} />
+        <figcaption>Illustration by SmartXChain, made in Blender</figcaption>
+      </figure>
+    )}
+  </div>
+</header>
