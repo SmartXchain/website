@@ -40,6 +40,13 @@ for path in glob.glob('src/content/posts/*.mdx'):
 - Draft posts are invisible on the live site but accessible in dev at `/posts/<slug>` (the slug route includes drafts in dev mode via `import.meta.env.DEV`).
 - The `sourceUrl` field (optional) adds a "Source →" button in the post byline — always include it for news commentary posts.
 
+### Story pictures (ask every time)
+- **Before publishing any story, ask Hector: "Would you like an image for this story?"** Ask before flipping `draft` to `false` or merging. Do not skip it, even for short posts.
+- If yes, make it with the Blender engine in [`/home/hgarza/blender-engine`](/home/hgarza/blender-engine) and follow its `CLAUDE.md`: offer three ideas, render the one Hector picks, and wait for approval. Do not use an AI image generator.
+- If no, publish without one.
+- Put the approved `.webp` in `src/content/posts/images/<story-slug>.webp`, then set `hero: ./images/<story-slug>.webp` and `heroAlt` (copy `alt` from the recipe).
+- Only finished pictures go in this repo. Recipes, scripts and Blender files stay in `blender-engine`.
+
 ## Deployment
 - Cloudflare auto-deploys on every merge to `main` via `npx wrangler deploy`.
 - Build requires `wrangler.jsonc` (Worker name: `website`, main: `dist/_worker.js/index.js`) and `public/.assetsignore` containing `_worker.js`.
